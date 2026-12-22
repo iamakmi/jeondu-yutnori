@@ -416,47 +416,33 @@ h1 {
 
 .token {
   position: absolute;
-  width: 10.6%;
-  height: 10.6%;
+  width: 13.5%;
+  height: 13.5%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Jua', sans-serif;
-  font-size: clamp(13px, 3.6vw, 17px);
-  color: #FFF;
-  box-shadow: 0 3px 0 var(--shadow);
-  border: 2.5px solid var(--line);
   transition: left 0.25s cubic-bezier(.22,.8,.36,1), top 0.25s cubic-bezier(.22,.8,.36,1), transform 0.15s;
   pointer-events: auto;
   cursor: default;
   z-index: 2;
 }
 
-.token.team-0 { background: var(--cyan-fill); color: #FFF; }
-.token.team-1 { background: var(--pink-fill); color: #FFF; }
-.token.team-2 { background: var(--yellow); color: #1A1A22; }
-.token.team-3 { background: var(--purple-fill); color: #FFF; }
-
-.token::after {
-  content: '';
-  position: absolute;
-  top: 14%;
-  left: 20%;
-  width: 28%;
-  height: 16%;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.45);
-  transform: rotate(-28deg);
+.token img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   pointer-events: none;
+  filter: drop-shadow(0 3px 2px rgba(26,26,34,0.35));
 }
 
 .token.selectable {
   cursor: pointer;
   z-index: 5;
-  box-shadow: 0 0 0 4px var(--yellow), 0 4px 0 var(--shadow);
   animation: bob 0.85s ease-in-out infinite;
+}
+.token.selectable img {
+  filter: drop-shadow(0 0 6px var(--yellow)) drop-shadow(0 3px 2px rgba(26,26,34,0.35));
 }
 
 @keyframes bob {
@@ -554,6 +540,12 @@ h1 {
 .dot.p2 { background: var(--yellow); }
 .dot.p3 { background: var(--purple-fill); }
 
+.player-char {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
 .score-text {
   font-size: 12px;
   color: var(--ink-soft);
@@ -563,39 +555,48 @@ h1 {
 .bench-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
+  gap: 4px;
+  min-height: 54px;
   flex-wrap: wrap;
 }
 
 .bench-token {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2.5px solid var(--line);
-  color: #FFF;
-  font-family: 'Jua', sans-serif;
-  font-size: 16px;
+  position: relative;
+  width: 52px;
+  height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 0 var(--shadow);
   cursor: default;
   transition: transform 0.12s;
 }
-.bench-token.p0 { background: var(--cyan-fill); color: #FFF; }
-.bench-token.p1 { background: var(--pink-fill); color: #FFF; }
-.bench-token.p2 { background: var(--yellow); color: #1A1A22; }
-.bench-token.p3 { background: var(--purple-fill); color: #FFF; }
-.bench-token.finished {
-  opacity: 0.35;
-  border-style: dashed;
-  box-shadow: none;
+.bench-token img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(26,26,34,0.3));
 }
+.bench-token .finished-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  background: var(--yellow);
+  color: #1A1A22;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+}
+.bench-token.finished { opacity: 0.4; }
 .bench-token.selectable {
   cursor: pointer;
-  box-shadow: 0 0 0 4px var(--yellow), 0 4px 0 var(--shadow);
   animation: benchBob 0.8s ease-in-out infinite;
+}
+.bench-token.selectable img {
+  filter: drop-shadow(0 0 6px var(--yellow)) drop-shadow(0 2px 2px rgba(26,26,34,0.3));
 }
 
 @keyframes benchBob {
@@ -965,7 +966,9 @@ h1 {
 
 .modal-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
+  max-height: 92vh;
+  overflow-y: auto;
   background: var(--surface);
   border: 3px solid var(--line);
   border-radius: 22px;
@@ -1022,7 +1025,59 @@ h1 {
 .name-inputs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+}
+
+.team-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.team-setup-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.char-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 1px 3px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.char-btn img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.char-btn.selected {
+  background: var(--yellow-soft);
+  border-color: var(--line);
+  box-shadow: 0 0 0 3px var(--yellow), 0 3px 0 var(--shadow);
+}
+
+.char-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
 }
 
 .name-field {
@@ -1143,8 +1198,8 @@ h1 {
       <!-- Three 똑 art stickers set right inside the Yutnori board pockets -->
       <div class="board-stickers" aria-hidden="true">
         <img class="ddok-sticker ddok-top" src="jeondu.png" alt="전두">
-        <img class="ddok-sticker ddok-left" src="pyeoni.png" alt="전두">
-        <img class="ddok-sticker ddok-right" src="haemi.png" alt="전두">
+        <img class="ddok-sticker ddok-left" src="pyeoni.png" alt="편이">
+        <img class="ddok-sticker ddok-right" src="haemi.png" alt="해미">
         <div class="ddok-start-badge">출발·도착 ↘</div>
       </div>
 
@@ -1202,35 +1257,47 @@ h1 {
     <div class="option-group">
       <div class="option-label">대전 방식</div>
       <div class="seg-row" style="grid-template-columns: repeat(2, 1fr);">
-        <button class="seg-btn active" data-setup="ai" type="button">전두와 한 판</button>
+        <button class="seg-btn active" data-setup="ai" type="button">친구와 한 판</button>
         <button class="seg-btn" data-setup="pvp-2" type="button">2팀 번갈아</button>
         <button class="seg-btn" data-setup="pvp-3" type="button">3팀 번갈아</button>
         <button class="seg-btn" data-setup="pvp-4" type="button">4팀 번갈아</button>
       </div>
     </div>
     <div class="option-group">
-      <div class="option-label">이름 입력</div>
+      <div class="option-label">캐릭터 선택 (말이 돼요)</div>
       <div class="name-inputs">
-        <label class="name-field" id="p0FieldWrap">
-          <span class="dot p0"></span>
-          <span class="name-field-label" id="p0InputLabel">내 이름</span>
-          <input id="p0NameInput" type="text" maxlength="10" placeholder="이름을 써 주세요" autocomplete="off">
-        </label>
-        <label class="name-field" id="p1FieldWrap" style="display:none;">
-          <span class="dot p1"></span>
-          <span class="name-field-label">핑크 팀</span>
-          <input id="p1NameInput" type="text" maxlength="10" placeholder="팀2 이름을 써 주세요" autocomplete="off">
-        </label>
-        <label class="name-field" id="p2FieldWrap" style="display:none;">
-          <span class="dot p2"></span>
-          <span class="name-field-label">노랑 팀</span>
-          <input id="p2NameInput" type="text" maxlength="10" placeholder="팀3 이름을 써 주세요" autocomplete="off">
-        </label>
-        <label class="name-field" id="p3FieldWrap" style="display:none;">
-          <span class="dot p3"></span>
-          <span class="name-field-label">보라 팀</span>
-          <input id="p3NameInput" type="text" maxlength="10" placeholder="팀4 이름을 써 주세요" autocomplete="off">
-        </label>
+        <div class="team-setup" id="p0FieldWrap">
+          <div class="team-setup-label" id="p0SetupLabel">내 캐릭터</div>
+          <div class="char-grid" id="p0CharGrid"></div>
+          <label class="name-field">
+            <span class="name-field-label">이름</span>
+            <input id="p0NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
+          </label>
+        </div>
+        <div class="team-setup" id="p1FieldWrap" style="display:none;">
+          <div class="team-setup-label" id="p1SetupLabel">상대 캐릭터</div>
+          <div class="char-grid" id="p1CharGrid"></div>
+          <label class="name-field">
+            <span class="name-field-label">이름</span>
+            <input id="p1NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
+          </label>
+        </div>
+        <div class="team-setup" id="p2FieldWrap" style="display:none;">
+          <div class="team-setup-label" id="p2SetupLabel">팀3 캐릭터</div>
+          <div class="char-grid" id="p2CharGrid"></div>
+          <label class="name-field">
+            <span class="name-field-label">이름</span>
+            <input id="p2NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
+          </label>
+        </div>
+        <div class="team-setup" id="p3FieldWrap" style="display:none;">
+          <div class="team-setup-label" id="p3SetupLabel">팀4 캐릭터</div>
+          <div class="char-grid" id="p3CharGrid"></div>
+          <label class="name-field">
+            <span class="name-field-label">이름</span>
+            <input id="p3NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
+          </label>
+        </div>
       </div>
     </div>
     <div class="option-group">
@@ -1286,6 +1353,33 @@ h1 {
 
   const DEFAULT_TEAM_NAMES = ['하늘 팀', '핑크 팀', '노랑 팀', '보라 팀'];
 
+  const CHARACTERS = [
+    { key: 'jeondu', name: '전두', src: 'jeondu.png' },
+    { key: 'pyeoni', name: '편이', src: 'pyeoni.png' },
+    { key: 'haemi', name: '해미', src: 'haemi.png' },
+    { key: 'gangi', name: '강이', src: 'gangi.png' },
+    { key: 'somi', name: '소미', src: 'somi.png' },
+    { key: 'sion', name: '시온', src: 'sion.png' },
+    { key: 'gani', name: '간이', src: 'gani.png' },
+  ];
+  const charByKey = (key) => CHARACTERS.find(c => c.key === key) || CHARACTERS[0];
+
+  let teamChars = (() => {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('yut_team_chars') || '[]'); } catch (e) { saved = []; }
+    const defaults = ['jeondu', 'pyeoni', 'haemi', 'gangi'];
+    const result = [];
+    for (let i = 0; i < 4; i++) {
+      let key = saved[i];
+      if (!CHARACTERS.some(c => c.key === key) || result.includes(key)) {
+        key = defaults.find(d => !result.includes(d)) || CHARACTERS.find(c => !result.includes(c.key)).key;
+      }
+      result.push(key);
+    }
+    return result;
+  })();
+  const teamChar = (t) => charByKey(teamChars[t]);
+
   // State
   let mode = localStorage.getItem('yut_mode') || 'ai'; // 'ai' | 'pvp'
   let teamCount = parseInt(localStorage.getItem('yut_team_count') || '2', 10);
@@ -1296,6 +1390,7 @@ h1 {
     (localStorage.getItem('yut_p2_name') || '').trim(),
     (localStorage.getItem('yut_p3_name') || '').trim(),
   ];
+  customNames = customNames.map((n, i) => (n === DEFAULT_TEAM_NAMES[i] ? '' : n));
   let pieceCount = parseInt(localStorage.getItem('yut_count') || '4', 10);
   let turn = parseInt(localStorage.getItem('yut_turn') || '0', 10);
   let phase = localStorage.getItem('yut_phase') || 'throw'; // 'throw' | 'move' | 'over'
@@ -1342,6 +1437,7 @@ h1 {
     localStorage.setItem('yut_p1_name', customNames[1]);
     localStorage.setItem('yut_p2_name', customNames[2]);
     localStorage.setItem('yut_p3_name', customNames[3]);
+    localStorage.setItem('yut_team_chars', JSON.stringify(teamChars));
     localStorage.setItem('yut_count', String(pieceCount));
     localStorage.setItem('yut_turn', String(turn));
     localStorage.setItem('yut_phase', phase);
@@ -1594,8 +1690,7 @@ h1 {
   const winBanner = document.getElementById('winBanner');
 
   function teamLabel(t) {
-    if (mode === 'ai') return t === 0 ? (customNames[0] || '플레이어') : '전두';
-    return customNames[t] || DEFAULT_TEAM_NAMES[t];
+    return customNames[t] || teamChar(t).name;
   }
 
   function renderSticks(animate = false) {
@@ -1616,7 +1711,7 @@ h1 {
 
   function render() {
     const nTeams = activeTeamCount();
-    modeBadge.textContent = mode === 'ai' ? '전두와 한 판' : `${nTeams}팀 대전`;
+    modeBadge.textContent = mode === 'ai' ? `${teamChar(1).name}와 한 판` : `${nTeams}팀 대전`;
 
     if (winner !== null) {
       winBanner.innerHTML = '';
@@ -1694,8 +1789,10 @@ h1 {
 
       const nameWrap = document.createElement('span');
       nameWrap.className = 'player-name';
-      const dot = document.createElement('span');
-      dot.className = `dot p${t}`;
+      const dot = document.createElement('img');
+      dot.className = 'player-char';
+      dot.src = teamChar(t).src;
+      dot.alt = teamChar(t).name;
       const nameTxt = document.createElement('span');
       nameTxt.textContent = teamLabel(t);
       nameWrap.appendChild(dot);
@@ -1715,7 +1812,16 @@ h1 {
         const b = document.createElement('div');
         const isSel = movableSet.has(p.id) && p.pos === -1;
         b.className = `bench-token p${t}${p.pos === 99 ? ' finished' : ''}${isSel ? ' selectable' : ''}`;
-        b.textContent = p.pos === 99 ? '✓' : p.idx;
+        const bImg = document.createElement('img');
+        bImg.src = teamChar(t).src;
+        bImg.alt = teamChar(t).name;
+        b.appendChild(bImg);
+        if (p.pos === 99) {
+          const check = document.createElement('span');
+          check.className = 'finished-check';
+          check.textContent = '✓';
+          b.appendChild(check);
+        }
         if (isSel) {
           b.onclick = () => handlePieceSelect(p.id);
         }
@@ -1744,7 +1850,10 @@ h1 {
       el.className = `token team-${rep.team}${isSel ? ' selectable' : ''}`;
       el.style.left = `${x}%`;
       el.style.top = `${y}%`;
-      el.textContent = rep.idx;
+      const tImg = document.createElement('img');
+      tImg.src = teamChar(rep.team).src;
+      tImg.alt = teamChar(rep.team).name;
+      el.appendChild(tImg);
       if (grp.length > 1) {
         const badge = document.createElement('span');
         badge.className = 'stack-badge';
@@ -1783,7 +1892,7 @@ h1 {
     if (winner !== null) {
       statusMsg.textContent = `${teamLabel(winner)}이(가) 먼저 모든 말을 완주시켰어요!`;
     } else if (mode === 'ai' && turn === 1) {
-      statusMsg.textContent = '전두가 생각 중이에요...';
+      statusMsg.textContent = `${teamLabel(1)}가 생각 중이에요...`;
     } else if (canThrowNow()) {
       statusMsg.textContent = `${teamLabel(turn)} 차례! 윷을 던져 주세요.`;
     } else if (rolls.length > 0 && allMovableAreBench) {
@@ -2006,33 +2115,69 @@ h1 {
     document.getElementById('p2FieldWrap'),
     document.getElementById('p3FieldWrap'),
   ];
-  const p0InputLabel = document.getElementById('p0InputLabel');
+  const setupLabels = [0, 1, 2, 3].map(i => document.getElementById(`p${i}SetupLabel`));
+  const charGrids = [0, 1, 2, 3].map(i => document.getElementById(`p${i}CharGrid`));
   const rulesModal = document.getElementById('rulesModal');
   let draftSetup = mode === 'ai' ? 'ai' : `pvp-${teamCount}`;
   let draftCount = pieceCount;
+  let draftChars = [...teamChars];
+
+  function draftTeamCount() {
+    return draftSetup === 'ai' ? 2 : Number(draftSetup.split('-')[1]);
+  }
+
+  function renderCharPickers() {
+    const n = draftTeamCount();
+    for (let t = 0; t < 4; t++) {
+      charGrids[t].innerHTML = '';
+      CHARACTERS.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `char-btn${draftChars[t] === ch.key ? ' selected' : ''}`;
+        const takenByOther = draftChars.some((k, i) => i !== t && i < n && k === ch.key);
+        btn.disabled = takenByOther;
+        btn.title = takenByOther ? '다른 팀이 골랐어요' : ch.name;
+        const img = document.createElement('img');
+        img.src = ch.src;
+        img.alt = ch.name;
+        const label = document.createElement('span');
+        label.textContent = ch.name;
+        btn.appendChild(img);
+        btn.appendChild(label);
+        btn.onclick = () => {
+          const prevName = charByKey(draftChars[t]).name;
+          draftChars[t] = ch.key;
+          const cur = nameInputs[t].value.trim();
+          if (!cur || cur === prevName || CHARACTERS.some(c => c.name === cur) || DEFAULT_TEAM_NAMES.includes(cur)) {
+            nameInputs[t].value = ch.name;
+          }
+          renderCharPickers();
+        };
+        charGrids[t].appendChild(btn);
+      });
+    }
+  }
 
   function syncSetupBtns() {
     document.querySelectorAll('[data-setup]').forEach(b => b.classList.toggle('active', b.dataset.setup === draftSetup));
     document.querySelectorAll('[data-count]').forEach(b => b.classList.toggle('active', Number(b.dataset.count) === draftCount));
-    if (draftSetup === 'ai') {
-      p0InputLabel.textContent = '내 이름';
-      fieldWraps[1].style.display = 'none';
-      fieldWraps[2].style.display = 'none';
-      fieldWraps[3].style.display = 'none';
-    } else {
-      const n = Number(draftSetup.split('-')[1]);
-      p0InputLabel.textContent = '하늘 팀';
-      fieldWraps[1].style.display = n >= 2 ? 'flex' : 'none';
-      fieldWraps[2].style.display = n >= 3 ? 'flex' : 'none';
-      fieldWraps[3].style.display = n >= 4 ? 'flex' : 'none';
+    const n = draftTeamCount();
+    const labels = draftSetup === 'ai'
+      ? ['내 캐릭터', '상대 캐릭터 (AI)', '팀3 캐릭터', '팀4 캐릭터']
+      : ['팀1 캐릭터', '팀2 캐릭터', '팀3 캐릭터', '팀4 캐릭터'];
+    for (let i = 0; i < 4; i++) {
+      setupLabels[i].textContent = labels[i];
+      fieldWraps[i].style.display = i < n ? '' : 'none';
     }
+    renderCharPickers();
   }
 
   function openSetupModal(isEntry = false) {
     draftSetup = mode === 'ai' ? 'ai' : `pvp-${teamCount}`;
     draftCount = pieceCount;
-    for (let i = 0; i < 4; i++) nameInputs[i].value = customNames[i];
-    setupTitle.textContent = isEntry ? '이름 쓰고 들어가기' : '새 윷놀이 판';
+    draftChars = [...teamChars];
+    for (let i = 0; i < 4; i++) nameInputs[i].value = customNames[i] || teamChar(i).name;
+    setupTitle.textContent = isEntry ? '캐릭터 고르고 들어가기' : '새 윷놀이 판';
     startGameBtn.textContent = isEntry ? '들어가기' : '이대로 시작하기';
     closeSetupBtn.style.display = isEntry ? 'none' : 'inline-flex';
     syncSetupBtns();
@@ -2061,7 +2206,8 @@ h1 {
       teamCount = Number(draftSetup.split('-')[1]);
     }
     pieceCount = draftCount;
-    for (let i = 0; i < 4; i++) customNames[i] = nameInputs[i].value.trim();
+    teamChars = [...draftChars];
+    for (let i = 0; i < 4; i++) customNames[i] = nameInputs[i].value.trim() || teamChar(i).name;
     turn = 0;
     phase = 'throw';
     canThrowMore = false;
