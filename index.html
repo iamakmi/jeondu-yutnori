@@ -1,2245 +1,1781 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko" data-wide>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전두 윷놀이</title>
 <style>
 /*
-  Three things this page could be:
-  1. A pop-art art-studio Yutnori board (똑똑똑 팝아트 윷놀이판): crisp white gallery board framed in bold ink black (#1A1A22), with the three user-supplied "똑" stickers (magenta #F70099, cyan #01ABCC, sunny yellow #FFE902) set into the board's open pockets, matching pop-art tokens, and painted yut sticks.
-  2. A warm birch-wood & hanji floor board.
-  3. A neon arcade tabletop cabinet.
-
-  Chosen: #1 — Pop-art art-studio Yutnori board using the three "똑" logo images.
-  Ground: #FFF9EB (light studio paper with subtle dot grid) / #16131D (dark studio charcoal with subtle dots).
-  Exact image palette:
-    - jeondu.png:   #F70099 (magenta)
-    - pyeoni.png:   #01ABCC (cyan)
-    - haemi.png: #FFE902 (sunny yellow)
-  Contrast-safe fill variants for white-text chips/tokens:
-    - Cyan fill:    #007D99
-    - Magenta fill: #D40082
-  Layout: Edge-to-edge art board centerpiece with three "똑" stickers nested neatly in the top/left/right pockets; stick tray & chunky yellow throw button below on phone, side-by-side on wide screens.
+  Look of its own — 세 가지 상상:
+  1) 따뜻한 오동나무/잣나무 윷판과 무명 돗자리 위에 3D 클레이 말들이 통통 튀는 한옥 사랑방 윷놀이판
+  2) 밤하늘 네온 오락실 전광판 아케이드 보드
+  3) 파스텔 펠트 천 바느질 매트와 단추 말판
+  → 선택: #1 따뜻한 오동나무 윷판 & 무명 돗자리. 설날과 정미년(양의 해) 전두 유니버스에 가장 어울리고,
+     나무 결이 느껴지는 밝은 상아-오동나무 바탕(#FAF0DA)과 짙은 호두나무 테두리(#6E4323),
+     주홍(#C93B32)·남색(#285499)·황금(#E5A800) 전통 포인트를 씀.
 */
 
 :root {
-  --bg: #FFF9EB;
-  --dot: rgba(26, 26, 34, 0.08);
-  --surface: #FFFFFF;
-  --surface-soft: #FFF3D1;
-  --ink: #1A1A22;
-  --ink-soft: #595566;
-  --line: #1A1A22;
-
-  /* Exact brand palette from the three 똑 images */
-  --pink: #F70099;
-  --pink-fill: #D40082;
-  --pink-soft: #FFE5F4;
-
-    --cyan: #01ABCC;
-    --cyan-fill: #007D99;
-    --cyan-soft: #DFF7FC;
-
-    --yellow: #FFE902;
-    --yellow-soft: #FFF9C2;
-
-    --purple: #7C3AED;
-    --purple-fill: #6D28D9;
-    --purple-soft: #EFE8FF;
-
-  --stick-round: #242131;
-  --shadow: #1A1A22;
-  --board-inner: #FAFAFD;
+  --table-bg: #EEDBB9;
+  --table-pattern: rgba(133, 88, 46, 0.08);
+  --board-bg: #FBF2DD;
+  --board-bg-2: #F4E4C1;
+  --board-frame: #6B3F21;
+  --board-frame-hi: #8E5832;
+  --board-line: #8A5D36;
+  --node-fill: #FFF8EA;
+  --node-stroke: #7A4B28;
+  --node-accent: #C93B32;
+  --node-center: #E5A800;
+  --ink: #342112;
+  --ink-soft: #6C4D35;
+  --panel-bg: rgba(255, 250, 238, 0.92);
+  --panel-border: rgba(107, 63, 33, 0.22);
+  --shadow: 0 10px 26px rgba(74, 42, 16, 0.16);
+  --stick-back: #D8AC72;
+  --stick-front: #FFF6E3;
+  --stick-edge: #9A6633;
+  --stick-mark: #5E3818;
+  --accent-a: #E3A000;
+  --accent-b: #285499;
+  --good: #1E7E4A;
+  --bad: #C93B32;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #16131D;
-    --dot: rgba(255, 255, 255, 0.08);
-    --surface: #221E2C;
-    --surface-soft: #2E293B;
-    --ink: #FAF8F2;
-    --ink-soft: #BDB7CC;
-    --line: #FAF8F2;
-
-    --pink: #FF33AF;
-    --pink-fill: #D90085;
-    --pink-soft: #3B1830;
-
-    --cyan: #22C7E5;
-    --cyan-fill: #0086A3;
-    --cyan-soft: #13313B;
-
-    --yellow: #FFE902;
-    --yellow-soft: #3A3410;
-
-    --purple: #9F6BFF;
-    --purple-fill: #6D28D9;
-    --purple-soft: #2A1D42;
-
-    --stick-round: #0E0C14;
-    --shadow: #09080D;
-    --board-inner: #1D1A26;
+    --table-bg: #1B1510;
+    --table-pattern: rgba(255, 224, 178, 0.04);
+    --board-bg: #2C2219;
+    --board-bg-2: #241B14;
+    --board-frame: #4E311B;
+    --board-frame-hi: #6D4628;
+    --board-line: #A98159;
+    --node-fill: #3A2D22;
+    --node-stroke: #C99E72;
+    --node-accent: #E25B50;
+    --node-center: #F0BE38;
+    --ink: #F8ECD6;
+    --ink-soft: #CCB495;
+    --panel-bg: rgba(45, 34, 25, 0.92);
+    --panel-border: rgba(226, 188, 138, 0.22);
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    --stick-back: #B8874B;
+    --stick-front: #F5E6C8;
+    --stick-edge: #6E4620;
+    --stick-mark: #4A2C12;
   }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
 html, body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, transparent, transparent 22px, var(--table-pattern) 22px, var(--table-pattern) 23px),
+    var(--table-bg);
   color: var(--ink);
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  min-height: 100dvh;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
 }
 
-body {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
-  gap: 12px;
-  max-width: 1040px;
-  margin: 0 auto;
+button, select {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-/* Top bar */
+.app {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 12px calc(18px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-
-.title-wrap {
+.brand {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-
-.brand-minis {
-  display: flex;
-  align-items: center;
-  gap: 3px;
+.brand-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #FFF6DC;
+  border: 2px solid var(--board-frame);
+  padding: 2px;
   flex-shrink: 0;
 }
-
-.brand-mini {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  border: 2px solid var(--line);
-  object-fit: cover;
-  display: block;
-  box-shadow: 1.5px 1.5px 0 var(--shadow);
-}
-.brand-mini:nth-child(1) { transform: rotate(-6deg); }
-.brand-mini:nth-child(2) { transform: rotate(4deg); }
-.brand-mini:nth-child(3) { transform: rotate(-3deg); }
-
-.title-text {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  min-width: 0;
-}
-
-h1 {
+.brand h1 {
   margin: 0;
-  font-family: 'Jua', sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   white-space: nowrap;
 }
-
-.mode-badge {
-  font-size: 12px;
-  font-weight: 800;
-  color: #1A1A22;
-  background: var(--yellow);
-  border: 1.5px solid var(--line);
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 1px;
 }
-
 .top-actions {
   display: flex;
+  align-items: center;
   gap: 6px;
   flex-shrink: 0;
 }
-
 .icon-btn {
-  min-height: 40px;
-  padding: 0 12px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
   border-radius: 12px;
-  border: 2px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
+  border: 1.5px solid var(--panel-border);
+  background: var(--panel-bg);
+  font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  box-shadow: 0 3px 0 var(--shadow);
-  transition: transform 0.08s, box-shadow 0.08s;
+  gap: 4px;
+  box-shadow: 0 2px 0 rgba(74, 42, 16, 0.14);
+  transition: transform 0.08s ease;
 }
+.icon-btn:active { transform: translateY(2px); }
 
-.icon-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--shadow);
-}
-
-/* Main Layout */
-.main-layout {
+/* Main layout: mobile stacked, wide side-by-side */
+.layout {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  flex: 1;
-}
-
-@media (min-width: 760px) {
-  .main-layout {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 22px;
-  }
-  .board-col {
-    flex: 1.12;
-    max-width: 530px;
-  }
-  .control-col {
-    flex: 0.88;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-}
-
-.board-col {
-  width: 100%;
-}
-
-/* Pop-art Yutnori Board */
-.board-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  background: var(--surface);
-  border: 3px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 6px 0 var(--shadow);
-  overflow: hidden;
-  user-select: none;
-}
-
-/* Colorful thin inner gallery mat border */
-.board-frame::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 17px;
-  border: 2px dashed rgba(26, 26, 34, 0.14);
-  background: var(--board-inner);
-  pointer-events: none;
-}
-@media (prefers-color-scheme: dark) {
-  .board-frame::before {
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-}
-
-/* Subtle decorative color dots in the 4 outer corners of the frame */
-.frame-corner-accent {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.9;
-}
-.fc-tl { top: -7px; left: -7px; background: var(--cyan); }
-.fc-tr { top: -7px; right: -7px; background: var(--pink); }
-.fc-bl { bottom: -7px; left: -7px; background: var(--yellow); }
-.fc-br { bottom: -7px; right: -7px; background: var(--pink); }
-
-/* The three "똑" stickers nestled cleanly inside the board pockets */
-.board-stickers {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.ddok-sticker {
-  position: absolute;
-  width: 16.5%;
-  height: 16.5%;
-  border-radius: 22%;
-  border: 2.5px solid var(--line);
-  box-shadow: 2.5px 3.5px 0 var(--shadow);
-  object-fit: cover;
-  display: block;
-  background: #FFF;
-}
-
-.ddok-top {
-  left: 50%;
-  top: 25%;
-  transform: translate(-50%, -50%) rotate(-5deg);
-}
-
-.ddok-left {
-  left: 25%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(4deg);
-}
-
-.ddok-right {
-  left: 75%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-4deg);
-}
-
-.ddok-start-badge {
-  position: absolute;
-  left: 50%;
-  top: 75%;
-  transform: translate(-50%, -50%) rotate(2deg);
-  background: var(--yellow);
-  color: #1A1A22;
-  border: 2px solid var(--line);
-  box-shadow: 2px 3px 0 var(--shadow);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-family: 'Jua', sans-serif;
-  font-size: clamp(11px, 3vw, 15px);
-  line-height: 1.1;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.board-svg {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 2;
-}
-
-.board-line {
-  stroke: var(--line);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
-
-.board-diag {
-  stroke: var(--line);
-  stroke-width: 1.3;
-  stroke-dasharray: 2.6 2.2;
-  stroke-linecap: round;
-  fill: none;
-  opacity: 0.72;
-}
-
-.node-circle {
-  fill: var(--surface);
-  stroke: var(--line);
-  stroke-width: 1.9;
-}
-
-.node-corner {
-  fill: var(--yellow);
-  stroke: var(--line);
-  stroke-width: 2.2;
-}
-
-.node-corner-pink {
-  fill: var(--pink);
-  stroke: var(--line);
-  stroke-width: 2.2;
-}
-
-.node-corner-cyan {
-  fill: var(--cyan);
-  stroke: var(--line);
-  stroke-width: 2.2;
-}
-
-.node-corner-center {
-  fill: var(--yellow);
-  stroke: var(--line);
-  stroke-width: 2.4;
-}
-
-.node-start-ring {
-  fill: none;
-  stroke: var(--pink);
-  stroke-width: 2.2;
-  stroke-dasharray: 3.5 2;
-}
-
-.node-target {
-  fill: rgba(255, 233, 2, 0.55);
-  stroke: var(--pink);
-  stroke-width: 2.8;
-  cursor: pointer;
-  animation: pulseTarget 0.9s ease-in-out infinite;
-}
-
-@keyframes pulseTarget {
-  0%, 100% { opacity: 1; stroke-width: 2.8; }
-  50% { opacity: 0.65; stroke-width: 4; }
-}
-
-.token-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.token {
-  position: absolute;
-  width: 13.5%;
-  height: 13.5%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: left 0.25s cubic-bezier(.22,.8,.36,1), top 0.25s cubic-bezier(.22,.8,.36,1), transform 0.15s;
-  pointer-events: auto;
-  cursor: default;
-  z-index: 2;
-}
-
-.token img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 2px rgba(26,26,34,0.35));
-}
-
-.token.selectable {
-  cursor: pointer;
-  z-index: 5;
-  animation: bob 0.85s ease-in-out infinite;
-}
-.token.selectable img {
-  filter: drop-shadow(0 0 6px var(--yellow)) drop-shadow(0 3px 2px rgba(26,26,34,0.35));
-}
-
-@keyframes bob {
-  0%, 100% { transform: translate(-50%, -50%) scale(1.06); }
-  50% { transform: translate(-50%, -58%) scale(1.14); }
-}
-
-.token .stack-badge {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  background: var(--yellow);
-  color: #1A1A22;
-  font-family: 'Pretendard', sans-serif;
-  font-weight: 800;
-  font-size: 11px;
-  line-height: 1;
-  padding: 2.5px 5px;
-  border-radius: 999px;
-  border: 2px solid var(--line);
-}
-
-/* Control Column */
-.control-col {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.players-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+@media (min-width: 780px) {
+  .app { padding: 16px 20px 28px; gap: 14px; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(380px, 1.08fr) minmax(300px, 0.92fr);
+    gap: 16px;
+    align-items: start;
+  }
+}
 
-.player-box {
-  background: var(--surface);
-  border: 2.5px solid var(--line);
+/* Score strip */
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
   border-radius: 16px;
-  padding: 9px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  box-shadow: 0 3px 0 var(--shadow);
-  transition: background 0.18s, transform 0.18s;
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  box-shadow: 0 3px 0 rgba(74, 42, 16, 0.1);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  min-width: 0;
 }
-
-.player-box.active.p0 {
-  background: var(--cyan-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--cyan-fill);
+.team-card.active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(201, 59, 50, 0.2);
 }
-
-.player-box.active.p1 {
-  background: var(--pink-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--pink-fill);
-}
-
-.player-box.active.p2 {
-  background: var(--yellow-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #C9A900;
-}
-
-.player-box.active.p3 {
-  background: var(--purple-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--purple-fill);
-}
-
-.player-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.player-name {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
+.team-card.team-a.active { border-color: #D99200; }
+.team-card.team-b.active { border-color: #285499; }
+.team-pic {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 2px solid var(--line);
-  display: inline-block;
-}
-.dot.p0 { background: var(--cyan-fill); }
-.dot.p1 { background: var(--pink-fill); }
-.dot.p2 { background: var(--yellow); }
-.dot.p3 { background: var(--purple-fill); }
-
-.player-char {
-  width: 30px;
-  height: 30px;
+  background: #FFF6E0;
+  border: 2.5px solid #D99200;
+  padding: 2px;
   object-fit: contain;
+  flex-shrink: 0;
 }
-
-.score-text {
+.team-card.team-b .team-pic { border-color: #285499; }
+.team-meta { min-width: 0; flex: 1; }
+.team-name {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.turn-pill {
+  font-family: "Pretendard", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--bad);
+  flex-shrink: 0;
+}
+.team-card.team-b .turn-pill { background: var(--accent-b); }
+.team-score {
+  margin-top: 3px;
   font-size: 12px;
   color: var(--ink-soft);
-  font-weight: 700;
-}
-
-.bench-row {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 54px;
   flex-wrap: wrap;
 }
-
-.bench-token {
-  position: relative;
-  width: 52px;
-  height: 52px;
+.goal-dots {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: default;
-  transition: transform 0.12s;
+  gap: 3px;
+  vertical-align: middle;
 }
-.bench-token img {
+.goal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-soft);
+  background: transparent;
+}
+.goal-dot.done-a { background: #E3A000; border-color: #9C6B00; }
+.goal-dot.done-b { background: #285499; border-color: #19386B; }
+
+/* Wooden Board */
+.board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  background: linear-gradient(145deg, var(--board-frame-hi), var(--board-frame));
+  padding: 10px;
+  box-shadow: var(--shadow), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+}
+.board-inner {
+  position: relative;
   width: 100%;
   height: 100%;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 45%, var(--board-bg), var(--board-bg-2));
+  border: 2px solid rgba(255, 240, 200, 0.45);
+  overflow: hidden;
+}
+.board-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.corner-stud {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFE7A8, #9C6B1D);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+.cs-tl { top: 6px; left: 6px; }
+.cs-tr { top: 6px; right: 6px; }
+.cs-bl { bottom: 6px; left: 6px; }
+.cs-br { bottom: 6px; right: 6px; }
+
+.board-watermark {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  transform: translate(-50%, -50%);
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--board-line);
+  opacity: 0.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Interactive board nodes & tokens */
+.nodes-layer, .tokens-layer {
+  position: absolute;
+  inset: 0;
+}
+.node-hit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 11.5%;
+  height: 11.5%;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.node-hit.is-target {
+  z-index: 8;
+}
+.node-hit.is-target::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 3.5px solid #1E7E4A;
+  background: rgba(30, 126, 74, 0.22);
+  animation: pulseRing 0.9s ease-in-out infinite;
+}
+.node-hit.is-target.catch::before {
+  border-color: #C93B32;
+  background: rgba(201, 59, 50, 0.25);
+}
+.node-hit.is-target.stack::before {
+  border-color: #D99200;
+  background: rgba(229, 168, 0, 0.26);
+}
+.target-tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: #1E7E4A;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+.target-tag.catch { background: #C93B32; }
+.target-tag.stack { background: #C87E00; }
+
+/* Token piece */
+.token {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 11.8%;
+  height: 11.8%;
+  max-width: 56px;
+  max-height: 56px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  border: 3px solid #D99200;
+  background: #FFF9E6;
+  padding: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(45, 22, 6, 0.34);
+  transition: left 0.28s cubic-bezier(.32,1.35,.52,1), top 0.28s cubic-bezier(.32,1.35,.52,1), transform 0.14s ease;
+  z-index: 5;
+}
+.token.team-b {
+  border-color: #285499;
+  background: #EEF4FF;
+}
+.token img {
+  width: 96%;
+  height: 96%;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgba(26,26,34,0.3));
 }
-.bench-token .finished-check {
+.token.movable {
+  z-index: 7;
+  animation: hopReady 0.85s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(229, 168, 0, 0.55), 0 6px 14px rgba(0,0,0,0.3);
+}
+.token.team-b.movable {
+  box-shadow: 0 0 0 4px rgba(40, 84, 153, 0.55), 0 6px 14px rgba(0,0,0,0.3);
+}
+.token.selected {
+  transform: translate(-50%, -56%) scale(1.16);
+  z-index: 9;
+}
+.stack-badge {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  background: var(--yellow);
-  color: #1A1A22;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
-  padding: 2px 4px;
+  right: -5px;
+  bottom: -5px;
+  min-width: 19px;
+  height: 19px;
   border-radius: 999px;
-  border: 2px solid var(--line);
+  background: #C93B32;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
-.bench-token.finished { opacity: 0.4; }
-.bench-token.selectable {
-  cursor: pointer;
-  animation: benchBob 0.8s ease-in-out infinite;
+.token.team-b .stack-badge { background: #1E3E75; }
+
+/* Stamp toast on board */
+.stamp-toast {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) scale(0.5);
+  padding: 10px 26px;
+  border-radius: 18px;
+  border: 4px solid #C93B32;
+  background: rgba(255, 248, 230, 0.96);
+  color: #C93B32;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
 }
-.bench-token.selectable img {
-  filter: drop-shadow(0 0 6px var(--yellow)) drop-shadow(0 2px 2px rgba(26,26,34,0.3));
+.stamp-toast.show {
+  animation: stampPop 1.05s cubic-bezier(.18,.89,.32,1.28) forwards;
+}
+.stamp-toast.info {
+  font-size: 28px;
+  border-color: #1E7E4A;
+  color: #1E7E4A;
 }
 
-@keyframes benchBob {
-  0%, 100% { transform: scale(1.06) translateY(0); }
-  50% { transform: scale(1.14) translateY(-4px); }
+/* Goal floating button when piece can finish */
+.goal-pill-btn {
+  position: absolute;
+  right: 3%;
+  bottom: 16%;
+  z-index: 12;
+  border: 3px solid #fff;
+  background: linear-gradient(135deg, #E5A800, #C93B32);
+  color: #fff;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(201, 59, 50, 0.45);
+  animation: pulseRing 0.9s ease-in-out infinite;
+  display: none;
 }
+.goal-pill-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 
-/* Yut Stick Tray */
-.yut-tray {
-  background: var(--surface);
-  border: 2.5px solid var(--line);
-  border-radius: 20px;
-  padding: 13px;
+/* Right control panel */
+.panel {
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 5px 0 var(--shadow);
 }
 
-.status-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 26px;
-}
-
-.status-msg {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-  text-align: center;
-}
-
-.sticks-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 10px;
-  min-height: 112px;
+.status-banner {
+  padding: 8px 12px;
   border-radius: 14px;
-  background: var(--surface-soft);
-  border: 2px dashed rgba(26, 26, 34, 0.18);
+  background: rgba(138, 93, 54, 0.11);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  .sticks-row {
-    border-color: rgba(255, 255, 255, 0.18);
-  }
+/* Yut sticks tray */
+.yut-mat {
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(45deg, rgba(138,93,54,0.06), rgba(138,93,54,0.06) 8px, transparent 8px, transparent 16px),
+    rgba(214, 178, 126, 0.25);
+  border: 1.5px dashed var(--board-line);
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 92px;
 }
-
-.stick {
-  width: 34px;
-  height: 92px;
-  border-radius: 17px / 14px;
-  position: relative;
+.yut-stick {
+  width: 26px;
+  height: 74px;
+  border-radius: 12px;
+  border: 2px solid var(--stick-edge);
+  background: linear-gradient(90deg, var(--stick-back), #E8C089 48%, var(--stick-back));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  padding: 8px 0;
-  box-shadow: 2px 4px 0 var(--shadow);
-  transition: transform 0.25s ease;
-  overflow: hidden;
-}
-
-/* Rounded wooden back (등) matching the user's reference photo with 똑똑똑 instead of X marks */
-.stick.round {
-  border: 2px solid #8A4414;
-  background: linear-gradient(
-    90deg,
-    #F3BA78 0%,
-    #EDA55B 26%,
-    #E59143 62%,
-    #C97128 100%
-  );
-  box-shadow:
-    inset 3px 0 5px rgba(255, 236, 200, 0.55),
-    inset -3px 0 6px rgba(120, 52, 10, 0.35),
-    2px 4px 0 var(--shadow);
-}
-
-/* Subtle glossy wood highlight on curved back */
-.stick.round::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 6px;
-  width: 6px;
-  border-radius: 999px;
-  background: rgba(255, 244, 218, 0.32);
-  pointer-events: none;
-}
-
-/* Flat wooden front (배) matching the foreground stick in the reference photo */
-.stick.flat {
-  border: 2px solid #9B5A23;
-  border-radius: 8px;
-  background: linear-gradient(
-    90deg,
-    #FCE1B4 0%,
-    #F6CF92 48%,
-    #EBB86E 100%
-  );
-  box-shadow:
-    inset 0 2px 0 rgba(255, 248, 228, 0.75),
-    inset -3px 0 0 #D8944A,
-    inset 0 -5px 0 #D38D44,
-    2px 4px 0 var(--shadow);
-}
-
-/* Subtle bevel line near bottom of flat stick like a half-cylinder cross section */
-.stick.flat::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 5px;
-  height: 1px;
-  background: rgba(138, 68, 20, 0.35);
-  pointer-events: none;
-}
-
-.stick.throwing {
-  animation: tumble 0.4s ease-in-out;
-}
-
-@keyframes tumble {
-  0% { transform: translateY(0) rotate(0deg) scale(1); }
-  38% { transform: translateY(-20px) rotate(16deg) scale(1.08); }
-  75% { transform: translateY(3px) rotate(-10deg) scale(0.95); }
-  100% { transform: translateY(0) rotate(0deg) scale(1); }
-}
-
-.stick-mark {
+  padding: 6px 0;
+  box-shadow: 0 5px 8px rgba(56, 30, 8, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
   position: relative;
-  z-index: 1;
-  font-family: 'Jua', sans-serif;
+}
+.yut-stick .x-mark {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--stick-mark);
   line-height: 1;
-  user-select: none;
+  opacity: 0.9;
 }
-
-/* Three "똑 똑 똑" marks in place of the red X marks on the round wood back */
-.stick.round .stick-mark {
-  font-size: 16px;
-  color: #B8251E;
-  text-shadow: 0 1px 0 rgba(255, 232, 198, 0.55);
-  transform: rotate(-4deg);
-}
-.stick.round .stick-mark:nth-child(2) {
-  transform: rotate(3deg);
-}
-.stick.round .stick-mark:nth-child(3) {
-  transform: rotate(-2deg);
-}
-
-/* Clean flat wood face marks */
-.stick.flat .stick-mark {
-  font-size: 12px;
-  color: rgba(138, 68, 20, 0.35);
-}
-
-.stick.backdo-marked.flat {
-  border-color: #B8251E;
-  background: linear-gradient(
-    90deg,
-    #FDE3BD 0%,
-    #F7D094 50%,
-    #EBB76E 100%
-  );
-}
-.stick.backdo-marked.flat .stick-mark {
-  color: #B8251E;
-  font-size: 13px;
-  font-weight: 700;
-}
-.stick.backdo-marked.round::after {
-  content: '·';
+.yut-stick .baek-dot {
   position: absolute;
-  bottom: 2px;
-  right: 5px;
-  font-size: 16px;
-  line-height: 1;
-  color: #B8251E;
-  opacity: 0.7;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #C93B32;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+  display: none;
 }
-
-.rolls-queue {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  justify-content: center;
+.yut-stick.is-baek .baek-dot { display: block; }
+.yut-stick.is-front {
+  background: linear-gradient(90deg, #F2E2BE, var(--stick-front) 50%, #F2E2BE);
+  border-color: #B48A55;
 }
-
-.roll-chip {
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 2px solid var(--line);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-family: 'Jua', sans-serif;
-  font-size: 16px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  box-shadow: 0 2px 0 var(--shadow);
+.yut-stick.is-front .x-mark { display: none; }
+.yut-stick.is-back {
+  background: linear-gradient(90deg, #C89759, #E4B97E 50%, #C89759);
 }
-
-.roll-chip.selected {
-  background: var(--yellow);
-  color: #1A1A22;
-  box-shadow: 0 3px 0 var(--shadow);
-  transform: translateY(-1px);
+.yut-stick.throwing {
+  animation: stickFlip 0.55s ease-in-out;
 }
+.yut-stick.throwing:nth-child(2) { animation-delay: 0.04s; }
+.yut-stick.throwing:nth-child(3) { animation-delay: 0.08s; }
+.yut-stick.throwing:nth-child(4) { animation-delay: 0.12s; }
 
+/* Throw button */
 .throw-btn {
   width: 100%;
   min-height: 54px;
+  border: none;
   border-radius: 16px;
-  border: 2.5px solid var(--line);
-  background: var(--yellow);
-  color: #1A1A22;
-  font-family: 'Jua', sans-serif;
+  background: linear-gradient(180deg, #DC4B41, #B83129);
+  color: #fff;
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 22px;
   letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: 0 5px 0 var(--shadow);
-  transition: transform 0.08s, box-shadow 0.08s;
+  box-shadow: 0 5px 0 #7E1E19, 0 8px 16px rgba(184, 49, 41, 0.32);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s;
 }
-
 .throw-btn:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--shadow);
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #7E1E19;
 }
-
 .throw-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  box-shadow: 0 2px 0 var(--shadow);
 }
 
-/* Win Banner & Confetti Celebration */
-.win-banner {
-  background: linear-gradient(135deg, var(--pink-fill) 0%, #ff3ab0 55%, var(--yellow) 100%);
-  color: #FFFFFF;
-  border: 3px solid var(--line);
-  box-shadow: 0 5px 0 var(--shadow);
-  border-radius: 18px;
-  padding: 14px 14px 12px;
-  text-align: center;
-  font-family: 'Jua', sans-serif;
-  font-size: 22px;
-  display: none;
-  text-shadow: 0 2px 0 rgba(26, 26, 34, 0.45);
-}
-
-.win-banner.show {
-  display: block;
-  animation: winPop 0.55s cubic-bezier(0.2, 1.35, 0.35, 1) both;
-}
-
-.win-banner-title {
-  line-height: 1.25;
-}
-
-.win-banner-sub {
-  font-family: 'Pretendard', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 4px;
-  text-shadow: none;
-  color: #1A1A22;
-  background: rgba(255, 255, 255, 0.88);
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-}
-
-.win-banner-actions {
+/* Pending throw pills */
+.queue-area {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+.mini-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.queue-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+}
+.q-pill {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--board-line);
+  background: var(--node-fill);
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 0 rgba(74, 42, 16, 0.14);
+}
+.q-pill.selected {
+  background: #E5A800;
+  border-color: #9C6B00;
+  color: #2B1B05;
+  transform: scale(1.05);
+}
+.q-pill.is-baek { border-color: #C93B32; color: #C93B32; }
+.q-pill.is-baek.selected { background: #C93B32; color: #fff; }
+.q-pill span.step {
+  font-family: "Pretendard", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+/* Waiting pieces tray */
+.waiting-box {
+  border-radius: 14px;
+  background: rgba(138, 93, 54, 0.08);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.waiting-row {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+.wait-token {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid #D99200;
+  background: #FFF9E6;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(45, 22, 6, 0.22);
+  transition: transform 0.12s ease;
+}
+.wait-token.team-b { border-color: #285499; background: #EEF4FF; }
+.wait-token img { width: 96%; height: 96%; object-fit: contain; pointer-events: none; }
+.wait-token.movable {
+  animation: hopReady 0.85s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(229, 168, 0, 0.55);
+}
+.wait-token.team-b.movable {
+  box-shadow: 0 0 0 4px rgba(40, 84, 153, 0.55);
+}
+.wait-token.selected {
+  transform: scale(1.12);
 }
 
-.win-action-btn {
-  font-family: 'Jua', sans-serif;
-  font-size: 14px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 2px solid var(--line);
-  background: #FFFFFF;
-  color: #1A1A22;
-  box-shadow: 0 3px 0 var(--shadow);
-  cursor: pointer;
-  text-shadow: none;
+/* Turn log */
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 112px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding-right: 4px;
 }
-
-.win-action-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--shadow);
+.log-item {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(138, 93, 54, 0.06);
+  line-height: 1.3;
 }
-
-.win-action-btn.primary {
-  background: var(--yellow);
-}
-
-@keyframes winPop {
-  0% { transform: scale(0.75) translateY(10px); opacity: 0; }
-  65% { transform: scale(1.06) translateY(-2px); opacity: 1; }
-  100% { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.confetti-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 60;
-}
-
-.confetti-piece {
-  position: absolute;
-  top: -18px;
-  border: 1.5px solid rgba(26, 26, 34, 0.55);
-  border-radius: 3px;
-  opacity: 0;
-  animation: confettiFall var(--dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) forwards;
-}
-
-.confetti-piece.round {
-  border-radius: 999px;
-}
-
-@keyframes confettiFall {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(var(--spin, 720deg)) scale(0.9);
-  }
+.log-item:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  background: rgba(229, 168, 0, 0.18);
 }
 
 /* Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 16, 28, 0.58);
+  background: rgba(26, 15, 6, 0.58);
+  backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  z-index: 30;
+  padding: 16px;
+  z-index: 50;
 }
-
 .modal-backdrop.open { display: flex; }
-
-.modal-card {
+.modal {
   width: 100%;
-  max-width: 400px;
-  max-height: 92vh;
+  max-width: 440px;
+  max-height: 88vh;
   overflow-y: auto;
-  background: var(--surface);
-  border: 3px solid var(--line);
-  border-radius: 22px;
-  padding: 20px;
-  box-shadow: 0 8px 0 var(--shadow);
+  border-radius: 24px;
+  background: var(--board-bg);
+  border: 3px solid var(--board-frame);
+  box-shadow: 0 20px 44px rgba(0,0,0,0.4);
+  padding: 20px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-
-.modal-card h2 {
+.modal h2 {
   margin: 0;
-  font-family: 'Jua', sans-serif;
-  font-size: 23px;
-  font-weight: 400;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 25px;
+  text-align: center;
 }
-
-.option-group {
+.modal p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.opt-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-
-.option-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink-soft);
-}
-
-.seg-row {
+.opt-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
-
-.seg-btn {
-  min-height: 44px;
-  border-radius: 12px;
-  border: 2px solid var(--line);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 15px;
+.opt-row.two { grid-template-columns: 1fr 1fr; }
+.opt-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 2px solid var(--panel-border);
+  background: var(--panel-bg);
   font-weight: 700;
-  cursor: pointer;
+  font-size: 14px;
+  padding: 6px 8px;
 }
-
-.seg-btn.active {
-  background: var(--cyan-fill);
-  color: #FFFFFF;
-  box-shadow: 0 3px 0 var(--shadow);
+.opt-btn.selected {
+  border-color: #C93B32;
+  background: rgba(201, 59, 50, 0.14);
+  color: #C93B32;
 }
-
-.name-inputs {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.team-setup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.team-setup-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
 .char-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
 }
-
 .char-btn {
+  border-radius: 14px;
+  border: 2px solid var(--panel-border);
+  background: var(--panel-bg);
+  padding: 6px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 4px 1px 3px;
-  border-radius: 10px;
-  border: 2px solid var(--line);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 11px;
+  gap: 2px;
+  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
 }
-
-.char-btn img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  pointer-events: none;
-}
-
+.char-btn img { width: 42px; height: 42px; object-fit: contain; }
 .char-btn.selected {
-  background: var(--yellow-soft);
-  border-color: var(--line);
-  box-shadow: 0 0 0 3px var(--yellow), 0 3px 0 var(--shadow);
+  border-color: #D99200;
+  background: rgba(229, 168, 0, 0.2);
+}
+.char-btn.selected-b {
+  border-color: #285499;
+  background: rgba(40, 84, 153, 0.18);
+}
+.primary-btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #DC4B41, #B83129);
+  color: #fff;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  box-shadow: 0 4px 0 #7E1E19;
+}
+.primary-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7E1E19; }
+.ghost-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid var(--panel-border);
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
 }
 
-.char-btn:disabled {
-  opacity: 0.28;
-  cursor: not-allowed;
-}
-
-.name-field {
+.win-hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
-  background: var(--surface-soft);
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  padding: 6px 10px;
 }
-
-.name-field:focus-within {
-  border-color: var(--cyan-fill);
-  box-shadow: 0 0 0 3px var(--cyan-soft);
+.win-hero img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  animation: hopReady 1s ease-in-out infinite;
 }
-
-.name-field input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  outline: none;
-  min-height: 36px;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-
-.name-field input::placeholder {
-  color: var(--ink-soft);
-  font-weight: 500;
+.stat-box {
+  border-radius: 14px;
+  background: rgba(138, 93, 54, 0.1);
+  padding: 10px 6px;
+  text-align: center;
 }
-
-.name-field-label {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ink-soft);
-  white-space: nowrap;
+.stat-val {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
 }
-
-.welcome-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 2px;
-}
-
-.welcome-brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 2px solid var(--line);
-  box-shadow: 2px 2px 0 var(--shadow);
-  object-fit: cover;
-}
-
-.welcome-brand img:nth-child(1) { transform: rotate(-6deg); }
-.welcome-brand img:nth-child(2) { transform: rotate(4deg); }
-.welcome-brand img:nth-child(3) { transform: rotate(-3deg); }
+.stat-lbl { font-size: 11px; color: var(--ink-soft); }
 
 .rules-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.rules-list div {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(138, 93, 54, 0.08);
 }
 
-.primary-btn {
-  min-height: 48px;
-  border-radius: 14px;
-  border: 2.5px solid var(--line);
-  background: var(--yellow);
-  color: #1A1A22;
-  font-family: 'Jua', sans-serif;
-  font-size: 19px;
-  cursor: pointer;
-  box-shadow: 0 4px 0 var(--shadow);
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.09); opacity: 0.78; }
 }
-
-.primary-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--shadow);
+@keyframes hopReady {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-5px); }
+}
+.wait-token.movable {
+  animation-name: hopReadyWait;
+}
+@keyframes hopReadyWait {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes stickFlip {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  35% { transform: translateY(-22px) rotate(140deg) scale(1.06); }
+  70% { transform: translateY(4px) rotate(290deg) scale(0.96); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+@keyframes stampPop {
+  0% { transform: translate(-50%, -50%) scale(0.45) rotate(-8deg); opacity: 0; }
+  18% { transform: translate(-50%, -50%) scale(1.12) rotate(3deg); opacity: 1; }
+  34% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); opacity: 1; }
+  76% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.16) rotate(-2deg); opacity: 0; }
 }
 </style>
 </head>
 <body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-avatar" src="assets/jeondu_sheep.png" alt="전두">
+      <div>
+        <h1>전두 윷놀이</h1>
+        <div class="brand-sub" id="modeBadge">AI 대전 · 3말</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" aria-label="소리 켜기/끄기">🔊</button>
+      <button class="icon-btn" id="btnRules" aria-label="규칙 보기">?</button>
+      <button class="icon-btn" id="btnSetup">새 판</button>
+    </div>
+  </header>
 
-<div class="topbar">
-  <div class="title-wrap">
-    <div class="brand-minis" aria-hidden="true">
-      <img class="brand-mini" src="jeondu.png" alt="">
-      <img class="brand-mini" src="pyeoni.png" alt="">
-      <img class="brand-mini" src="haemi.png" alt="">
+  <section class="scoreboard">
+    <div class="team-card team-a" id="cardA">
+      <img class="team-pic" id="picA" src="assets/jeondu_sheep.png" alt="">
+      <div class="team-meta">
+        <div class="team-name"><span id="nameA">전두</span><span class="turn-pill" id="turnA" hidden>차례</span></div>
+        <div class="team-score">골인 <span id="scoreA">0/3</span> <span class="goal-dots" id="dotsA"></span></div>
+      </div>
     </div>
-    <div class="title-text">
-      <h1>윷놀이</h1>
-      <span class="mode-badge" id="modeBadge">전두와 한 판</span>
+    <div class="team-card team-b" id="cardB">
+      <img class="team-pic" id="picB" src="assets/gangi.png" alt="">
+      <div class="team-meta">
+        <div class="team-name"><span id="nameB">강이(AI)</span><span class="turn-pill" id="turnB" hidden>차례</span></div>
+        <div class="team-score">골인 <span id="scoreB">0/3</span> <span class="goal-dots" id="dotsB"></span></div>
+      </div>
     </div>
-  </div>
-  <div class="top-actions">
-    <button class="icon-btn" id="rulesBtn" type="button">규칙</button>
-    <button class="icon-btn" id="newGameBtn" type="button">새 게임</button>
-  </div>
+  </section>
+
+  <main class="layout">
+    <div class="board-wrap">
+      <div class="corner-stud cs-tl"></div>
+      <div class="corner-stud cs-tr"></div>
+      <div class="corner-stud cs-bl"></div>
+      <div class="corner-stud cs-br"></div>
+      <div class="board-inner">
+        <svg class="board-svg" id="boardSvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+        <div class="board-watermark">전두 유니버스 · 2027 정미년</div>
+        <div class="nodes-layer" id="nodesLayer"></div>
+        <div class="tokens-layer" id="tokensLayer"></div>
+        <button class="goal-pill-btn" id="btnGoal">🏁 참먹이 골인!</button>
+        <div class="stamp-toast" id="stampToast"></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="status-banner" id="statusText">윷을 던져 주세요!</div>
+
+      <div class="yut-mat" id="yutMat" aria-label="윷가락">
+        <div class="yut-stick is-front" data-i="0"><span class="x-mark">×</span><span class="x-mark">×</span><span class="x-mark">×</span><span class="baek-dot"></span></div>
+        <div class="yut-stick is-back" data-i="1"><span class="x-mark">×</span><span class="x-mark">×</span><span class="x-mark">×</span><span class="baek-dot"></span></div>
+        <div class="yut-stick is-front" data-i="2"><span class="x-mark">×</span><span class="x-mark">×</span><span class="x-mark">×</span><span class="baek-dot"></span></div>
+        <div class="yut-stick is-back" data-i="3"><span class="x-mark">×</span><span class="x-mark">×</span><span class="x-mark">×</span><span class="baek-dot"></span></div>
+      </div>
+
+      <button class="throw-btn" id="btnThrow">🎲 윷 던지기!</button>
+
+      <div class="queue-area">
+        <div class="mini-label">나온 윷 (눌러서 적용할 칸 고르기)</div>
+        <div class="queue-pills" id="queuePills"></div>
+      </div>
+
+      <div class="waiting-box">
+        <div class="mini-label" id="waitLabel">출발 대기 말</div>
+        <div class="waiting-row" id="waitingRow"></div>
+      </div>
+
+      <div class="log-list" id="logList"></div>
+    </section>
+  </main>
 </div>
 
-<div class="main-layout">
-  <div class="board-col">
-    <div class="board-frame" id="boardFrame">
-      <div class="frame-corner-accent fc-tl"></div>
-      <div class="frame-corner-accent fc-tr"></div>
-      <div class="frame-corner-accent fc-bl"></div>
-      <div class="frame-corner-accent fc-br"></div>
-
-      <!-- Three 똑 art stickers set right inside the Yutnori board pockets -->
-      <div class="board-stickers" aria-hidden="true">
-        <img class="ddok-sticker ddok-top" src="jeondu.png" alt="전두">
-        <img class="ddok-sticker ddok-left" src="pyeoni.png" alt="편이">
-        <img class="ddok-sticker ddok-right" src="haemi.png" alt="해미">
-        <div class="ddok-start-badge">출발·도착 ↘</div>
-      </div>
-
-      <svg class="board-svg" viewBox="0 0 100 100" id="boardSvg" aria-label="전두 윷놀이 판">
-        <!-- Board lines -->
-        <g>
-          <rect class="board-line" x="10" y="10" width="80" height="80" rx="2"/>
-          <line class="board-diag" x1="10" y1="10" x2="90" y2="90"/>
-          <line class="board-diag" x1="90" y1="10" x2="10" y2="90"/>
-        </g>
-        <!-- Nodes & targets injected by JS -->
-        <g id="nodesGroup"></g>
-        <g id="targetsGroup"></g>
-      </svg>
-      <div class="token-layer" id="tokenLayer"></div>
-    </div>
-  </div>
-
-  <div class="control-col">
-    <div class="win-banner" id="winBanner"></div>
-
-    <div class="players-bar" id="playersBar"></div>
-
-    <div class="yut-tray">
-      <div class="status-line">
-        <span class="status-msg" id="statusMsg">차례예요. 윷을 던져 보세요!</span>
-      </div>
-
-      <div class="sticks-row" id="sticksRow">
-        <div class="stick round"><span class="stick-mark">전</span><span class="stick-mark">전</span><span class="stick-mark">전</span></div>
-        <div class="stick round"><span class="stick-mark">전</span><span class="stick-mark">전</span><span class="stick-mark">전</span></div>
-        <div class="stick round"><span class="stick-mark">전</span><span class="stick-mark">전</span><span class="stick-mark">전</span></div>
-        <div class="stick flat backdo-marked"><span class="stick-mark">뒷도</span></div>
-      </div>
-
-      <div class="rolls-queue" id="rollsQueue"></div>
-
-      <button class="throw-btn" id="throwBtn" type="button">윷 던지기!</button>
-    </div>
-  </div>
-</div>
-
-<!-- Win confetti overlay -->
-<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-
-<!-- New Game / Name Entry Modal -->
+<!-- Setup Modal -->
 <div class="modal-backdrop" id="setupModal">
-  <div class="modal-card">
-    <div class="welcome-brand" aria-hidden="true">
-      <img src="jeondu.png" alt="">
-      <img src="pyeoni.png" alt="">
-      <img src="haemi.png" alt="">
-    </div>
-    <h2 id="setupTitle" style="text-align:center;">전두 윷놀이</h2>
-    <div class="option-group">
-      <div class="option-label">대전 방식</div>
-      <div class="seg-row" style="grid-template-columns: repeat(2, 1fr);">
-        <button class="seg-btn active" data-setup="ai" type="button">친구와 한 판</button>
-        <button class="seg-btn" data-setup="pvp-2" type="button">2팀 번갈아</button>
-        <button class="seg-btn" data-setup="pvp-3" type="button">3팀 번갈아</button>
-        <button class="seg-btn" data-setup="pvp-4" type="button">4팀 번갈아</button>
+  <div class="modal">
+    <h2>전두 윷놀이 새 판</h2>
+    <div class="opt-group">
+      <div class="mini-label">대전 방식</div>
+      <div class="opt-row two">
+        <button class="opt-btn selected" data-mode="ai">AI 대전</button>
+        <button class="opt-btn" data-mode="pvp">둘이서 대전</button>
       </div>
     </div>
-    <div class="option-group">
-      <div class="option-label">캐릭터 선택 (말이 돼요)</div>
-      <div class="name-inputs">
-        <div class="team-setup" id="p0FieldWrap">
-          <div class="team-setup-label" id="p0SetupLabel">내 캐릭터</div>
-          <div class="char-grid" id="p0CharGrid"></div>
-          <label class="name-field">
-            <span class="name-field-label">이름</span>
-            <input id="p0NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
-          </label>
-        </div>
-        <div class="team-setup" id="p1FieldWrap" style="display:none;">
-          <div class="team-setup-label" id="p1SetupLabel">상대 캐릭터</div>
-          <div class="char-grid" id="p1CharGrid"></div>
-          <label class="name-field">
-            <span class="name-field-label">이름</span>
-            <input id="p1NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
-          </label>
-        </div>
-        <div class="team-setup" id="p2FieldWrap" style="display:none;">
-          <div class="team-setup-label" id="p2SetupLabel">팀3 캐릭터</div>
-          <div class="char-grid" id="p2CharGrid"></div>
-          <label class="name-field">
-            <span class="name-field-label">이름</span>
-            <input id="p2NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
-          </label>
-        </div>
-        <div class="team-setup" id="p3FieldWrap" style="display:none;">
-          <div class="team-setup-label" id="p3SetupLabel">팀4 캐릭터</div>
-          <div class="char-grid" id="p3CharGrid"></div>
-          <label class="name-field">
-            <span class="name-field-label">이름</span>
-            <input id="p3NameInput" type="text" maxlength="10" placeholder="캐릭터 이름이 기본이에요" autocomplete="off">
-          </label>
-        </div>
+    <div class="opt-group">
+      <div class="mini-label">팀당 말 개수</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-pieces="2">2말 (빠름)</button>
+        <button class="opt-btn selected" data-pieces="3">3말 (기본)</button>
+        <button class="opt-btn" data-pieces="4">4말 (정통)</button>
       </div>
     </div>
-    <div class="option-group">
-      <div class="option-label">말 개수</div>
-      <div class="seg-row">
-        <button class="seg-btn active" data-count="4" type="button">4개 (정식)</button>
-        <button class="seg-btn" data-count="2" type="button">2개 (빠른 판)</button>
-      </div>
+    <div class="opt-group">
+      <div class="mini-label">내 캐릭터 고르기 (노란 테두리)</div>
+      <div class="char-grid" id="pickCharA"></div>
     </div>
-    <button class="primary-btn" id="startGameBtn" type="button">들어가기</button>
-    <button class="icon-btn" id="closeSetupBtn" type="button">닫기</button>
+    <div class="opt-group">
+      <div class="mini-label">상대 캐릭터 고르기 (파란 테두리)</div>
+      <div class="char-grid" id="pickCharB"></div>
+    </div>
+    <button class="primary-btn" id="btnStartNew">윷판 깔고 시작!</button>
+    <button class="ghost-btn" id="btnCloseSetup">이어서 하기</button>
   </div>
 </div>
 
 <!-- Rules Modal -->
 <div class="modal-backdrop" id="rulesModal">
-  <div class="modal-card">
-    <h2>윷놀이 규칙</h2>
-    <ul class="rules-list">
-      <li><strong>도(1) · 개(2) · 걸(3) · 윷(4) · 모(5)</strong> 칸만큼 반시계 방향으로 이동해요.</li>
-      <li><strong>뒷도(-1)</strong>는 표시된 윷 하나만 젖혀졌을 때 나오며, 한 칸 뒤로 가요.</li>
-      <li><strong>모서리(5번·10번)</strong>나 <strong>중앙(방)</strong>에 딱 멈추면 지름길로 갈 수 있어요.</li>
-      <li><strong>윷·모</strong>가 나오거나 <strong>상대 말을 잡으면</strong> 한 번 더 던져요!</li>
-      <li>내 말이 같은 자리에 모이면 <strong>업기</strong>로 같이 움직이고, 모든 말이 출발·도착점을 지나면 이겨요.</li>
-    </ul>
-    <button class="primary-btn" id="closeRulesBtn" type="button">알겠어요</button>
+  <div class="modal">
+    <h2>전두 윷놀이 규칙</h2>
+    <div class="rules-list">
+      <div><strong>도/개/걸/윷/모</strong> — 1, 2, 3, 4, 5칸 앞으로 가요. <strong>윷·모</strong>가 나오면 한 번 더 던져요!</div>
+      <div><strong>빽도 (-1)</strong> — 직전에 왔던 길로 한 칸 뒤로 가요. 출발 대기 말만 있을 땐 차례가 넘어가요.</div>
+      <div><strong>지름길</strong> — 오른쪽 위·왼쪽 위 모서리나 정중앙 <strong>방</strong>에서 출발하면 대각선 지름길로 쏙 들어가요.</div>
+      <div><strong>업기</strong> — 내 말 위에 도착하면 함께 업혀서 같이 움직여요 (×2, ×3…).</div>
+      <div><strong>잡기</strong> — 상대 말을 잡으면 상대를 출발 대기로 돌려보내고 <strong>한 번 더</strong> 던져요!</div>
+      <div><strong>골인 (참먹이)</strong> — 출발(참먹이)을 지나거나, 참먹이에 선 뒤 다음 이동으로 골인해요. 먼저 모든 말을 골인시키면 승리!</div>
+    </div>
+    <button class="primary-btn" id="btnCloseRules">알겠어요!</button>
+  </div>
+</div>
+
+<!-- Win Modal -->
+<div class="modal-backdrop" id="winModal">
+  <div class="modal">
+    <div class="win-hero">
+      <img id="winImg" src="assets/jeondu_sheep.png" alt="">
+      <h2 id="winTitle">전두 승리!</h2>
+      <p id="winSub">정미년 첫 판부터 시원하게 이겼어요!</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-val" id="statThrows">0</div><div class="stat-lbl">총 던진 횟수</div></div>
+      <div class="stat-box"><div class="stat-val" id="statCatch">0</div><div class="stat-lbl">잡은 횟수</div></div>
+      <div class="stat-box"><div class="stat-val" id="statYutMo">0</div><div class="stat-lbl">윷·모 횟수</div></div>
+    </div>
+    <button class="primary-btn" id="btnPlayAgain">한 판 더!</button>
+    <button class="ghost-btn" id="btnOpenSetupFromWin">설정 바꾸기</button>
   </div>
 </div>
 
 <script>
 (() => {
-  // 29-node Yutnori board coordinates (0..100 SVG space)
+  const CHARS = [
+    { id: "jeondu_sheep", name: "양전두", region: "전두엽", img: "assets/jeondu_sheep.png" },
+    { id: "jeondu", name: "전두", region: "전두엽", img: "assets/jeondu.png" },
+    { id: "pyeoni", name: "편이", region: "편도체", img: "assets/pyeoni.png" },
+    { id: "haemi", name: "해미", region: "해마", img: "assets/haemi.png" },
+    { id: "gangi", name: "강이", region: "전대상피질", img: "assets/gangi.png" },
+    { id: "somi", name: "소미", region: "소뇌", img: "assets/somi.png" },
+    { id: "sion", name: "시온", region: "시상", img: "assets/sion.png" },
+    { id: "gani", name: "간이", region: "시상하부", img: "assets/gani.png" },
+  ];
+  const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
+
+  // 29-node classic Korean Yutnori board (0..1000 space)
   const NODES = {
-    0:  [90, 90], // Start / Finish
-    1:  [90, 74], 2: [90, 58], 3: [90, 42], 4: [90, 26],
-    5:  [90, 10], // Top-Right corner
-    6:  [74, 10], 7: [58, 10], 8: [42, 10], 9: [26, 10],
-    10: [10, 10], // Top-Left corner
-    11: [10, 26], 12: [10, 42], 13: [10, 58], 14: [10, 74],
-    15: [10, 90], // Bottom-Left corner
-    16: [26, 90], 17: [42, 90], 18: [58, 90], 19: [74, 90],
-    // Diagonal TR(5) -> Center(22) -> BL(15)
-    20: [76.5, 23.5], 21: [63.5, 36.5],
-    22: [50, 50], // Center
-    23: [36.5, 63.5], 24: [23.5, 76.5],
-    // Diagonal TL(10) -> Center(22) -> BR(0)
-    25: [23.5, 23.5], 26: [36.5, 36.5],
-    27: [63.5, 63.5], 28: [76.5, 76.5],
+    0:  [880, 880], // 참먹이 (출발/도착)
+    1:  [880, 724],
+    2:  [880, 568],
+    3:  [880, 412],
+    4:  [880, 256],
+    5:  [880, 100], // 모 (우상단 갈림길)
+    6:  [724, 100],
+    7:  [568, 100],
+    8:  [412, 100],
+    9:  [256, 100],
+    10: [100, 100], // 모 (좌상단 갈림길)
+    11: [100, 256],
+    12: [100, 412],
+    13: [100, 568],
+    14: [100, 724],
+    15: [100, 880], // 모 (좌하단)
+    16: [256, 880],
+    17: [412, 880],
+    18: [568, 880],
+    19: [724, 880],
+    20: [750, 230], // 우상단 대각
+    21: [620, 360],
+    22: [490, 490], // 방 (중앙)
+    23: [360, 620], // 좌하단 대각
+    24: [230, 750],
+    25: [230, 230], // 좌상단 대각
+    26: [360, 360],
+    27: [620, 620], // 우하단 대각
+    28: [750, 750],
   };
 
-  const CORNERS = new Set([0, 5, 10, 15, 22]);
-  const ROLL_NAMES = { '-1': '뒷도', 1: '도', 2: '개', 3: '걸', 4: '윷', 5: '모' };
+  const BIG_NODES = new Set([0, 5, 10, 15, 22]);
 
-  const DEFAULT_TEAM_NAMES = ['하늘 팀', '핑크 팀', '노랑 팀', '보라 팀'];
+  const RESULT_META = {
+    "-1": { name: "빽도", step: -1, extra: false },
+    "1":  { name: "도",   step: 1,  extra: false },
+    "2":  { name: "개",   step: 2,  extra: false },
+    "3":  { name: "걸",   step: 3,  extra: false },
+    "4":  { name: "윷",   step: 4,  extra: true  },
+    "5":  { name: "모",   step: 5,  extra: true  },
+  };
 
-  const CHARACTERS = [
-    { key: 'jeondu', name: '전두', src: 'jeondu.png' },
-    { key: 'pyeoni', name: '편이', src: 'pyeoni.png' },
-    { key: 'haemi', name: '해미', src: 'haemi.png' },
-    { key: 'gangi', name: '강이', src: 'gangi.png' },
-    { key: 'somi', name: '소미', src: 'somi.png' },
-    { key: 'sion', name: '시온', src: 'sion.png' },
-    { key: 'gani', name: '간이', src: 'gani.png' },
-  ];
-  const charByKey = (key) => CHARACTERS.find(c => c.key === key) || CHARACTERS[0];
+  // Build board SVG lines & circles once
+  function drawBoardSvg() {
+    const svg = document.getElementById("boardSvg");
+    const edges = [];
+    for (let i = 0; i < 20; i++) edges.push([i, (i + 1) % 20]);
+    edges.push([5, 20], [20, 21], [21, 22], [22, 23], [23, 24], [24, 15]);
+    edges.push([10, 25], [25, 26], [26, 22], [22, 27], [27, 28], [28, 0]);
 
-  let teamChars = (() => {
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem('yut_team_chars') || '[]'); } catch (e) { saved = []; }
-    const defaults = ['jeondu', 'pyeoni', 'haemi', 'gangi'];
-    const result = [];
-    for (let i = 0; i < 4; i++) {
-      let key = saved[i];
-      if (!CHARACTERS.some(c => c.key === key) || result.includes(key)) {
-        key = defaults.find(d => !result.includes(d)) || CHARACTERS.find(c => !result.includes(c.key)).key;
+    let html = "";
+    edges.forEach(([a, b]) => {
+      const [x1, y1] = NODES[a], [x2, y2] = NODES[b];
+      html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--board-line)" stroke-width="11" stroke-linecap="round" opacity="0.72"/>`;
+    });
+
+    Object.entries(NODES).forEach(([k, [x, y]]) => {
+      const id = Number(k);
+      const isBig = BIG_NODES.has(id);
+      const r = isBig ? 46 : 31;
+      const stroke = id === 0 ? "var(--node-accent)" : (id === 22 ? "var(--node-center)" : "var(--node-stroke)");
+      html += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--node-fill)" stroke="${stroke}" stroke-width="${isBig ? 9 : 6}"/>`;
+      if (isBig) {
+        html += `<circle cx="${x}" cy="${y}" r="${r - 17}" fill="none" stroke="${stroke}" stroke-width="3.5" opacity="0.5"/>`;
       }
-      result.push(key);
+    });
+
+    // Clear Korean labels for start/center
+    html += `<text x="880" y="965" text-anchor="middle" font-size="30" font-weight="800" fill="var(--node-accent)" font-family="Jua, Pretendard, sans-serif">출발·도착</text>`;
+    html += `<text x="490" y="502" text-anchor="middle" font-size="32" font-weight="800" fill="var(--node-center)" font-family="Jua, Pretendard, sans-serif">방</text>`;
+    svg.innerHTML = html;
+  }
+
+  // Movement step calculator
+  function nextStep(curr, prevNode, isFirstStep) {
+    if (curr === null) return 1;
+    if (curr === "GOAL") return "GOAL";
+    if (curr === 0) return "GOAL";
+
+    // Starting on shortcut nodes branches inward
+    if (isFirstStep && curr === 5) return 20;
+    if (isFirstStep && curr === 10) return 25;
+    if (isFirstStep && curr === 22) return 27;
+
+    // Passing through center keeps going straight along current diagonal
+    if (!isFirstStep && curr === 22) {
+      if (prevNode === 21) return 23;
+      return 27; // came from 26
     }
-    return result;
-  })();
-  const teamChar = (t) => charByKey(teamChars[t]);
+
+    const map = {
+      1: 2, 2: 3, 3: 4, 4: 5,
+      5: 6, 6: 7, 7: 8, 8: 9, 9: 10,
+      10: 11, 11: 12, 12: 13, 13: 14, 14: 15,
+      15: 16, 16: 17, 17: 18, 18: 19, 19: 0,
+      20: 21, 21: 22,
+      23: 24, 24: 15,
+      25: 26, 26: 22,
+      27: 28, 28: 0,
+    };
+    return map[curr] ?? "GOAL";
+  }
+
+  function simulateMove(piece, stepVal) {
+    if (stepVal === -1) {
+      if (piece.pos === null || piece.pos === "GOAL") return null;
+      const back = piece.history.length > 0 ? piece.history[piece.history.length - 1] : null;
+      if (back === null) return null;
+      return { dest: back, newHistory: piece.history.slice(0, -1), path: [back] };
+    }
+    let curr = piece.pos;
+    let prev = piece.history.length > 0 ? piece.history[piece.history.length - 1] : null;
+    const newHist = piece.history.slice();
+    const path = [];
+    for (let i = 0; i < stepVal; i++) {
+      const nxt = nextStep(curr, prev, i === 0);
+      if (curr !== null && nxt !== curr) newHist.push(curr);
+      prev = curr;
+      curr = nxt;
+      path.push(curr);
+      if (curr === "GOAL") break;
+    }
+    return { dest: curr, newHistory: newHist, path };
+  }
+
+  // Safe audio
+  let audioCtx = null;
+  function playTone(freq, dur, type = "triangle", gainVal = 0.08, delay = 0) {
+    if (!state || !state.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+  function sfxThrow() {
+    playTone(220, 0.06, "square", 0.05, 0);
+    playTone(290, 0.06, "square", 0.05, 0.08);
+    playTone(360, 0.07, "square", 0.05, 0.16);
+    playTone(440, 0.09, "triangle", 0.06, 0.25);
+  }
+  function sfxStep() { playTone(520, 0.08, "triangle", 0.07); }
+  function sfxCatch() {
+    playTone(523, 0.1, "triangle", 0.09, 0);
+    playTone(659, 0.1, "triangle", 0.09, 0.08);
+    playTone(784, 0.18, "triangle", 0.11, 0.16);
+  }
+  function sfxGoal() {
+    playTone(523, 0.1, "sine", 0.09, 0);
+    playTone(659, 0.1, "sine", 0.09, 0.09);
+    playTone(784, 0.12, "sine", 0.09, 0.18);
+    playTone(1046, 0.28, "sine", 0.11, 0.28);
+  }
 
   // State
-  let mode = localStorage.getItem('yut_mode') || 'ai'; // 'ai' | 'pvp'
-  let teamCount = parseInt(localStorage.getItem('yut_team_count') || '2', 10);
-  if (![2, 3, 4].includes(teamCount)) teamCount = 2;
-  let customNames = [
-    (localStorage.getItem('yut_p0_name') || '').trim(),
-    (localStorage.getItem('yut_p1_name') || '').trim(),
-    (localStorage.getItem('yut_p2_name') || '').trim(),
-    (localStorage.getItem('yut_p3_name') || '').trim(),
-  ];
-  customNames = customNames.map((n, i) => (n === DEFAULT_TEAM_NAMES[i] ? '' : n));
-  let pieceCount = parseInt(localStorage.getItem('yut_count') || '4', 10);
-  let turn = parseInt(localStorage.getItem('yut_turn') || '0', 10);
-  let phase = localStorage.getItem('yut_phase') || 'throw'; // 'throw' | 'move' | 'over'
-  let canThrowMore = localStorage.getItem('yut_more') === '1';
-  let rolls = JSON.parse(localStorage.getItem('yut_rolls') || '[]');
-  let selectedRollIdx = 0;
-  let selectedPieceId = null;
-  let lastSticks = JSON.parse(localStorage.getItem('yut_sticks') || '[true,true,true,true]');
-  let pieces = JSON.parse(localStorage.getItem('yut_pieces') || 'null');
-  let winner = localStorage.getItem('yut_winner');
-  winner = winner === null || winner === '' ? null : parseInt(winner, 10);
-
+  const SAVE_KEY = "jeondu_yut_v1";
+  let state = null;
   let aiBusy = false;
+  let animBusy = false;
+  let setupDraft = { mode: "ai", pieces: 3, charA: "jeondu_sheep", charB: "gangi" };
 
-  function activeTeamCount() {
-    return mode === 'ai' ? 2 : teamCount;
-  }
-
-  function makeInitialPieces(count, nTeams) {
-    const arr = [];
-    for (let t = 0; t < nTeams; t++) {
-      for (let i = 0; i < count; i++) {
-        arr.push({
-          id: `${t}-${i}`,
-          team: t,
-          idx: i + 1,
-          pos: -1,      // -1: bench, 0..28: board, 99: finished
-          prev: -1,     // for accurate back-do
-        });
-      }
-    }
-    return arr;
-  }
-
-  if (turn < 0 || turn >= activeTeamCount()) turn = 0;
-  if (!pieces || pieces.length !== pieceCount * activeTeamCount()) {
-    pieces = makeInitialPieces(pieceCount, activeTeamCount());
+  function freshState(cfg) {
+    const mkPieces = team => Array.from({ length: cfg.pieces }, (_, i) => ({
+      id: `${team}${i}`,
+      team,
+      pos: null,
+      history: [],
+    }));
+    return {
+      mode: cfg.mode,
+      pieceCount: cfg.pieces,
+      charA: cfg.charA,
+      charB: cfg.charB,
+      sound: state ? state.sound : true,
+      turn: "A", // "A" or "B"
+      canThrow: true,
+      pending: [], // array of step values e.g. [4, 2]
+      selectedQueueIdx: 0,
+      selectedTokenKey: null, // "wait:A0" or "node:5"
+      lastSticks: [true, false, true, false],
+      lastBaek: false,
+      pieces: [...mkPieces("A"), ...mkPieces("B")],
+      winner: null,
+      stats: { throws: 0, catches: 0, yutMo: 0 },
+      logs: ["새 판을 깔았어요! 먼저 윷을 던져 주세요."],
+    };
   }
 
   function saveState() {
-    localStorage.setItem('yut_mode', mode);
-    localStorage.setItem('yut_team_count', String(teamCount));
-    localStorage.setItem('yut_p0_name', customNames[0]);
-    localStorage.setItem('yut_p1_name', customNames[1]);
-    localStorage.setItem('yut_p2_name', customNames[2]);
-    localStorage.setItem('yut_p3_name', customNames[3]);
-    localStorage.setItem('yut_team_chars', JSON.stringify(teamChars));
-    localStorage.setItem('yut_count', String(pieceCount));
-    localStorage.setItem('yut_turn', String(turn));
-    localStorage.setItem('yut_phase', phase);
-    localStorage.setItem('yut_more', canThrowMore ? '1' : '0');
-    localStorage.setItem('yut_rolls', JSON.stringify(rolls));
-    localStorage.setItem('yut_sticks', JSON.stringify(lastSticks));
-    localStorage.setItem('yut_pieces', JSON.stringify(pieces));
-    localStorage.setItem('yut_winner', winner === null ? '' : String(winner));
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
   }
 
-  // AudioContext sound (safe on iOS)
-  function playClack(freq = 320, dur = 0.06) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+  function loadState() {
     try {
-      const ctx = new AC();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + dur);
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + dur);
-      setTimeout(() => ctx.close(), 200);
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.pieces) && parsed.charA && parsed.charB) return parsed;
+      }
     } catch (_) {}
+    return freshState(setupDraft);
   }
-
-  function playFanfare() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try {
-      const ctx = new AC();
-      const now = ctx.currentTime + 0.03;
-      const playTone = (freq, start, dur, vol = 0.14, type = 'triangle') => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(vol, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + dur + 0.02);
-      };
-
-      // Cheerful celebratory fanfare: C5 - C5 - G5 - E5 - G5 - C6 chord!
-      playTone(523.25, now + 0.00, 0.14, 0.16, 'sawtooth');
-      playTone(523.25, now + 0.14, 0.14, 0.16, 'sawtooth');
-      playTone(659.25, now + 0.28, 0.16, 0.17, 'sawtooth');
-      playTone(783.99, now + 0.44, 0.22, 0.18, 'sawtooth');
-      playTone(659.25, now + 0.68, 0.16, 0.17, 'triangle');
-      playTone(783.99, now + 0.84, 0.18, 0.18, 'triangle');
-      // Final triumph chord
-      playTone(523.25, now + 1.04, 0.95, 0.11, 'triangle');
-      playTone(659.25, now + 1.04, 0.95, 0.11, 'triangle');
-      playTone(783.99, now + 1.04, 0.95, 0.12, 'triangle');
-      playTone(1046.5, now + 1.04, 1.05, 0.15, 'triangle');
-      // Sparkle chime tail
-      playTone(1318.5, now + 1.24, 0.45, 0.07, 'sine');
-      playTone(1567.98, now + 1.38, 0.55, 0.07, 'sine');
-
-      setTimeout(() => ctx.close(), 2400);
-    } catch (_) {}
-  }
-
-  let confettiTimer = null;
-  function clearConfetti() {
-    const layer = document.getElementById('confettiLayer');
-    if (layer) layer.innerHTML = '';
-    if (confettiTimer) {
-      clearTimeout(confettiTimer);
-      confettiTimer = null;
-    }
-  }
-
-  function launchConfetti() {
-    const layer = document.getElementById('confettiLayer');
-    if (!layer) return;
-    clearConfetti();
-    const colors = ['#f70099', '#01abcc', '#ffe902', '#7b4dff', '#ffffff', '#ff6ec7'];
-    const total = 70;
-    for (let i = 0; i < total; i++) {
-      const el = document.createElement('span');
-      const isRound = i % 4 === 0;
-      el.className = `confetti-piece${isRound ? ' round' : ''}`;
-      const size = isRound ? (7 + Math.random() * 6) : (8 + Math.random() * 8);
-      el.style.width = `${size}px`;
-      el.style.height = isRound ? `${size}px` : `${Math.round(size * 0.55)}px`;
-      el.style.left = `${Math.random() * 100}%`;
-      el.style.background = colors[i % colors.length];
-      el.style.setProperty('--drift', `${(Math.random() - 0.5) * 180}px`);
-      el.style.setProperty('--spin', `${(Math.random() > 0.5 ? 1 : -1) * (420 + Math.random() * 540)}deg`);
-      el.style.setProperty('--dur', `${2.2 + Math.random() * 1.4}s`);
-      el.style.setProperty('--delay', `${Math.random() * 0.55}s`);
-      layer.appendChild(el);
-    }
-    confettiTimer = setTimeout(() => {
-      if (layer) layer.innerHTML = '';
-      confettiTimer = null;
-    }, 4500);
-  }
-
-  function launchCelebration() {
-    playFanfare();
-    launchConfetti();
-  }
-
-  // Movement calculation
-  function computeDestination(startPos, prevPos, steps) {
-    if (startPos === 99) return null;
-
-    // Back-do (-1)
-    if (steps === -1) {
-      if (startPos === -1) return null; // cannot move from bench on back-do
-      if (startPos === 0) return { pos: 19, prev: 18 };
-      if (startPos === 1) return { pos: 0, prev: 19 };
-      if (startPos === 20) return { pos: 5, prev: 4 };
-      if (startPos === 21) return { pos: 20, prev: 5 };
-      if (startPos === 23) return { pos: 22, prev: 21 };
-      if (startPos === 24) return { pos: 23, prev: 22 };
-      if (startPos === 25) return { pos: 10, prev: 9 };
-      if (startPos === 26) return { pos: 25, prev: 10 };
-      if (startPos === 27) return { pos: 22, prev: 26 };
-      if (startPos === 28) return { pos: 27, prev: 22 };
-      if (startPos === 22) {
-        return prevPos === 26 ? { pos: 26, prev: 25 } : { pos: 21, prev: 20 };
-      }
-      if (startPos === 15) {
-        return prevPos === 24 ? { pos: 24, prev: 23 } : { pos: 14, prev: 13 };
-      }
-      return { pos: startPos - 1, prev: Math.max(0, startPos - 2) };
-    }
-
-    // Forward steps (1..5)
-    let cur = startPos;
-    let prev = prevPos;
-
-    for (let s = 0; s < steps; s++) {
-      if (cur === -1) {
-        prev = 0;
-        cur = 1;
-        continue;
-      }
-      if (cur === 0) {
-        return { pos: 99, prev: 0 };
-      }
-
-      let next;
-      if (s === 0 && cur === 5) {
-        next = 20;
-      } else if (s === 0 && cur === 10) {
-        next = 25;
-      } else if (s === 0 && cur === 22) {
-        next = 27;
-      } else if (cur === 20) {
-        next = 21;
-      } else if (cur === 21) {
-        next = 22;
-      } else if (cur === 22) {
-        next = (prev === 21) ? 23 : 27;
-      } else if (cur === 23) {
-        next = 24;
-      } else if (cur === 24) {
-        next = 15;
-      } else if (cur === 25) {
-        next = 26;
-      } else if (cur === 26) {
-        next = 22;
-      } else if (cur === 27) {
-        next = 28;
-      } else if (cur === 28) {
-        next = 99;
-      } else if (cur === 19) {
-        next = 99;
-      } else {
-        next = cur + 1;
-      }
-
-      if (next === 99) {
-        return { pos: 99, prev: cur };
-      }
-      prev = cur;
-      cur = next;
-    }
-
-    return { pos: cur, prev };
-  }
-
-  function getMovablePieces(team, step) {
-    return pieces.filter(p => p.team === team && p.pos !== 99 && computeDestination(p.pos, p.prev, step) !== null);
-  }
-
-  function anyMoveAvailable(team) {
-    return rolls.some(r => getMovablePieces(team, r).length > 0);
-  }
-
-  // Draw static SVG nodes once with pop-art accents
-  const nodesGroup = document.getElementById('nodesGroup');
-  Object.entries(NODES).forEach(([id, [x, y]]) => {
-    const nid = Number(id);
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    c.setAttribute('cx', x);
-    c.setAttribute('cy', y);
-    c.setAttribute('r', CORNERS.has(nid) ? '5.0' : '3.3');
-
-    if (nid === 5) c.setAttribute('class', 'node-corner-pink');
-    else if (nid === 10) c.setAttribute('class', 'node-corner-cyan');
-    else if (nid === 22) c.setAttribute('class', 'node-corner-center');
-    else if (CORNERS.has(nid)) c.setAttribute('class', 'node-corner');
-    else c.setAttribute('class', 'node-circle');
-
-    nodesGroup.appendChild(c);
-
-    if (nid === 0) {
-      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      ring.setAttribute('cx', x);
-      ring.setAttribute('cy', y);
-      ring.setAttribute('r', '7.2');
-      ring.setAttribute('class', 'node-start-ring');
-      nodesGroup.appendChild(ring);
-    }
-
-    // Crisp inner dot on corners
-    if (CORNERS.has(nid)) {
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('cx', x);
-      dot.setAttribute('cy', y);
-      dot.setAttribute('r', '1.6');
-      dot.setAttribute('fill', '#FFFFFF');
-      dot.setAttribute('opacity', '0.9');
-      nodesGroup.appendChild(dot);
-    }
-  });
-
-  // UI refs
-  const modeBadge = document.getElementById('modeBadge');
-  const playersBar = document.getElementById('playersBar');
-  const statusMsg = document.getElementById('statusMsg');
-  const sticksRow = document.getElementById('sticksRow');
-  const rollsQueue = document.getElementById('rollsQueue');
-  const throwBtn = document.getElementById('throwBtn');
-  const tokenLayer = document.getElementById('tokenLayer');
-  const targetsGroup = document.getElementById('targetsGroup');
-  const winBanner = document.getElementById('winBanner');
 
   function teamLabel(t) {
-    return customNames[t] || teamChar(t).name;
+    const c = charById(t === "A" ? state.charA : state.charB);
+    return t === "B" && state.mode === "ai" ? `${c.name}(AI)` : c.name;
   }
 
-  function renderSticks(animate = false) {
-    sticksRow.innerHTML = '';
-    lastSticks.forEach((isFlat, i) => {
-      const div = document.createElement('div');
-      div.className = `stick ${isFlat ? 'flat' : 'round'}${i === 3 ? ' backdo-marked' : ''}${animate ? ' throwing' : ''}`;
-      if (!isFlat) {
-        div.innerHTML = '<span class="stick-mark">전</span><span class="stick-mark">전</span><span class="stick-mark">전</span>';
-      } else if (i === 3) {
-        div.innerHTML = '<span class="stick-mark">뒷도</span>';
+  function addLog(msg) {
+    state.logs.unshift(msg);
+    if (state.logs.length > 16) state.logs.pop();
+  }
+
+  function showStamp(text, isInfo = false) {
+    const el = document.getElementById("stampToast");
+    el.textContent = text;
+    el.className = "stamp-toast" + (isInfo ? " info" : "");
+    void el.offsetWidth;
+    el.classList.add("show");
+  }
+
+  function getTeamGroups(team) {
+    const byNode = new Map();
+    const waiting = [];
+    let goals = 0;
+    state.pieces.filter(p => p.team === team).forEach(p => {
+      if (p.pos === "GOAL") goals++;
+      else if (p.pos === null) waiting.push(p);
+      else {
+        if (!byNode.has(p.pos)) byNode.set(p.pos, []);
+        byNode.get(p.pos).push(p);
+      }
+    });
+    return { byNode, waiting, goals };
+  }
+
+  function getMovableForStep(team, stepVal) {
+    const { byNode, waiting } = getTeamGroups(team);
+    const options = [];
+    // Waiting piece (only one representative needed to start)
+    if (waiting.length > 0 && stepVal > 0) {
+      const p = waiting[0];
+      const sim = simulateMove(p, stepVal);
+      if (sim) options.push({ key: `wait:${p.id}`, piece: p, group: [p], sim });
+    }
+    // On-board stacks
+    byNode.forEach((group, nodeId) => {
+      const rep = group[0];
+      const sim = simulateMove(rep, stepVal);
+      if (sim) options.push({ key: `node:${nodeId}`, piece: rep, group, sim });
+    });
+    return options;
+  }
+
+  function getAllSelectedMoveOptions() {
+    if (state.pending.length === 0) return [];
+    if (state.selectedQueueIdx >= state.pending.length) state.selectedQueueIdx = 0;
+    const step = state.pending[state.selectedQueueIdx];
+    return getMovableForStep(state.turn, step);
+  }
+
+  function checkTurnProgress() {
+    if (state.winner) return;
+
+    // Check if current player has any pending throw that can actually move
+    if (!state.canThrow && state.pending.length > 0) {
+      const anyMovable = state.pending.some(s => getMovableForStep(state.turn, s).length > 0);
+      if (!anyMovable) {
+        addLog(`${teamLabel(state.turn)}의 빽도는 움직일 말이 없어 차례가 넘어가요.`);
+        showStamp("빽도 패스!", true);
+        state.pending = [];
+        switchTurn();
+        return;
+      }
+    }
+
+    if (!state.canThrow && state.pending.length === 0) {
+      switchTurn();
+    }
+  }
+
+  function switchTurn() {
+    state.turn = state.turn === "A" ? "B" : "A";
+    state.canThrow = true;
+    state.pending = [];
+    state.selectedQueueIdx = 0;
+    state.selectedTokenKey = null;
+    saveState();
+    render();
+    maybeRunAi();
+  }
+
+  function rollYut() {
+    // Authentic wooden stick feel: 4 sticks, flat probability ~0.54
+    const sticks = [];
+    let fronts = 0;
+    for (let i = 0; i < 4; i++) {
+      const isFront = Math.random() < 0.54; // flat belly up
+      sticks.push(isFront);
+      if (isFront) fronts++;
+    }
+    let val = fronts === 0 ? 5 : fronts; // 0 fronts = 모(5), 4 fronts = 윷(4)
+    let isBaek = false;
+    // If exactly 1 front stick and it's the marked stick (index 0) -> 빽도
+    if (fronts === 1 && sticks[0]) {
+      val = -1;
+      isBaek = true;
+    }
+    return { val, sticks, isBaek };
+  }
+
+  async function doThrow() {
+    if (state.winner || !state.canThrow || animBusy) return;
+    if (state.mode === "ai" && state.turn === "B" && !aiBusy) return;
+
+    animBusy = true;
+    sfxThrow();
+    const stickEls = document.querySelectorAll(".yut-stick");
+    stickEls.forEach(el => {
+      el.classList.remove("throwing");
+      void el.offsetWidth;
+      el.classList.add("throwing");
+    });
+    const { val, sticks, isBaek } = rollYut();
+    await new Promise(r => setTimeout(r, 520));
+
+    state.lastSticks = sticks;
+    state.lastBaek = isBaek;
+    state.stats.throws++;
+    if (val === 4 || val === 5) state.stats.yutMo++;
+
+    const meta = RESULT_META[String(val)];
+    state.pending.push(val);
+    state.selectedQueueIdx = state.pending.length - 1;
+    state.selectedTokenKey = null;
+    state.canThrow = meta.extra;
+
+    showStamp(`${meta.name}!`, false);
+    addLog(`${teamLabel(state.turn)}: ${meta.name}(${val > 0 ? "+" + val : val})${meta.extra ? " — 한 번 더!" : ""}`);
+
+    // If only 빽도 and nothing on board, handle gracefully
+    checkTurnProgress();
+
+    // Auto-select the first movable piece if only 1 option exists
+    if (!state.canThrow && state.pending.length > 0) {
+      const opts = getAllSelectedMoveOptions();
+      if (opts.length === 1) state.selectedTokenKey = opts[0].key;
+    }
+
+    animBusy = false;
+    saveState();
+    render();
+    maybeRunAi();
+  }
+
+  function applyMove(queueIdx, opt) {
+    if (state.winner || animBusy) return;
+    const stepVal = state.pending[queueIdx];
+    const meta = RESULT_META[String(stepVal)];
+    const { group, sim } = opt;
+
+    state.pending.splice(queueIdx, 1);
+    state.selectedQueueIdx = 0;
+    state.selectedTokenKey = null;
+
+    let captured = 0;
+    let didGoal = false;
+    let didStack = false;
+
+    if (sim.dest === "GOAL") {
+      group.forEach(p => { p.pos = "GOAL"; });
+      didGoal = true;
+      sfxGoal();
+      showStamp("골인!", true);
+      addLog(`${teamLabel(state.turn)} 말 ${group.length > 1 ? group.length + "개 " : ""}골인!`);
+    } else {
+      // Check opponent capture
+      const enemies = state.pieces.filter(p => p.team !== state.turn && p.pos === sim.dest);
+      if (enemies.length > 0) {
+        enemies.forEach(e => { e.pos = null; e.history = []; });
+        captured = enemies.length;
+        state.stats.catches += captured;
+        state.canThrow = true; // Capture grants extra throw!
+        sfxCatch();
+        showStamp(captured > 1 ? `${captured}말 잡았다!` : "잡았다!", false);
+        addLog(`${teamLabel(state.turn)}: 상대 말 ${captured}개 잡고 한 번 더!`);
       } else {
-        div.innerHTML = '';
-      }
-      sticksRow.appendChild(div);
-    });
-  }
-
-  function render() {
-    const nTeams = activeTeamCount();
-    modeBadge.textContent = mode === 'ai' ? `${teamChar(1).name}와 한 판` : `${nTeams}팀 대전`;
-
-    if (winner !== null) {
-      winBanner.innerHTML = '';
-      const titleEl = document.createElement('div');
-      titleEl.className = 'win-banner-title';
-      titleEl.textContent = `🎉🎺 ${teamLabel(winner)} 승리! 🎺🎉`;
-      const subEl = document.createElement('div');
-      subEl.className = 'win-banner-sub';
-      subEl.textContent = '빵빠레 울려라~ 모든 말 완주 성공!';
-      const actEl = document.createElement('div');
-      actEl.className = 'win-banner-actions';
-      const replayBtn = document.createElement('button');
-      replayBtn.type = 'button';
-      replayBtn.className = 'win-action-btn';
-      replayBtn.textContent = '🎺 팡파레 다시';
-      replayBtn.onclick = () => launchCelebration();
-      const againBtn = document.createElement('button');
-      againBtn.type = 'button';
-      againBtn.className = 'win-action-btn primary';
-      againBtn.textContent = '새 게임';
-      againBtn.onclick = () => openSetupModal(false);
-      actEl.appendChild(replayBtn);
-      actEl.appendChild(againBtn);
-      winBanner.appendChild(titleEl);
-      winBanner.appendChild(subEl);
-      winBanner.appendChild(actEl);
-      winBanner.classList.add('show');
-    } else {
-      winBanner.classList.remove('show');
-    }
-
-    // Rolls queue
-    rollsQueue.innerHTML = '';
-    if (selectedRollIdx >= rolls.length) selectedRollIdx = 0;
-    const activeRoll = rolls[selectedRollIdx];
-
-    rolls.forEach((r, idx) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = `roll-chip${idx === selectedRollIdx ? ' selected' : ''}`;
-      chip.textContent = `${ROLL_NAMES[r]} (${r > 0 ? '+' + r : r})`;
-      chip.onclick = () => {
-        if (aiBusy || winner !== null) return;
-        const alreadySelected = (idx === selectedRollIdx);
-        selectedRollIdx = idx;
-        selectedPieceId = null;
-        if (alreadySelected && !(mode === 'ai' && turn === 1)) {
-          const movs = getMovablePieces(turn, r);
-          const allBench = movs.length > 0 && movs.every(p => p.pos === -1);
-          if (allBench || movs.length === 1) {
-            executeMove(movs[0].id, idx);
-            return;
-          }
-        }
-        render();
-      };
-      rollsQueue.appendChild(chip);
-    });
-
-    const isHumanTurn = !(mode === 'ai' && turn === 1) && winner === null;
-    const movableList = (isHumanTurn && activeRoll !== undefined)
-      ? getMovablePieces(turn, activeRoll)
-      : [];
-    const movableSet = new Set(movableList.map(p => p.id));
-    const allMovableAreBench = movableList.length > 0 && movableList.every(p => p.pos === -1);
-
-    // Render player boxes dynamically for 2..4 teams
-    playersBar.innerHTML = '';
-    for (let t = 0; t < nTeams; t++) {
-      const box = document.createElement('div');
-      box.className = `player-box p${t}${turn === t && winner === null ? ' active' : ''}`;
-
-      const head = document.createElement('div');
-      head.className = 'player-head';
-
-      const nameWrap = document.createElement('span');
-      nameWrap.className = 'player-name';
-      const dot = document.createElement('img');
-      dot.className = 'player-char';
-      dot.src = teamChar(t).src;
-      dot.alt = teamChar(t).name;
-      const nameTxt = document.createElement('span');
-      nameTxt.textContent = teamLabel(t);
-      nameWrap.appendChild(dot);
-      nameWrap.appendChild(nameTxt);
-
-      const doneCount = pieces.filter(p => p.team === t && p.pos === 99).length;
-      const score = document.createElement('span');
-      score.className = 'score-text';
-      score.textContent = `완주 ${doneCount}/${pieceCount}`;
-
-      head.appendChild(nameWrap);
-      head.appendChild(score);
-
-      const bench = document.createElement('div');
-      bench.className = 'bench-row';
-      pieces.filter(p => p.team === t && (p.pos === -1 || p.pos === 99)).forEach(p => {
-        const b = document.createElement('div');
-        const isSel = movableSet.has(p.id) && p.pos === -1;
-        b.className = `bench-token p${t}${p.pos === 99 ? ' finished' : ''}${isSel ? ' selectable' : ''}`;
-        const bImg = document.createElement('img');
-        bImg.src = teamChar(t).src;
-        bImg.alt = teamChar(t).name;
-        b.appendChild(bImg);
-        if (p.pos === 99) {
-          const check = document.createElement('span');
-          check.className = 'finished-check';
-          check.textContent = '✓';
-          b.appendChild(check);
-        }
-        if (isSel) {
-          b.onclick = () => handlePieceSelect(p.id);
-        }
-        bench.appendChild(b);
-      });
-
-      box.appendChild(head);
-      box.appendChild(bench);
-      playersBar.appendChild(box);
-    }
-
-    // Render board tokens (grouped by pos & team)
-    tokenLayer.innerHTML = '';
-    const groups = new Map();
-    pieces.filter(p => p.pos >= 0 && p.pos <= 28).forEach(p => {
-      const key = `${p.pos}-${p.team}`;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(p);
-    });
-
-    groups.forEach((grp) => {
-      const rep = grp[0];
-      const [x, y] = NODES[rep.pos];
-      const el = document.createElement('div');
-      const isSel = grp.some(p => movableSet.has(p.id));
-      el.className = `token team-${rep.team}${isSel ? ' selectable' : ''}`;
-      el.style.left = `${x}%`;
-      el.style.top = `${y}%`;
-      const tImg = document.createElement('img');
-      tImg.src = teamChar(rep.team).src;
-      tImg.alt = teamChar(rep.team).name;
-      el.appendChild(tImg);
-      if (grp.length > 1) {
-        const badge = document.createElement('span');
-        badge.className = 'stack-badge';
-        badge.textContent = `×${grp.length}`;
-        el.appendChild(badge);
-      }
-      if (isSel) {
-        el.onclick = () => handlePieceSelect(rep.id);
-      }
-      tokenLayer.appendChild(el);
-    });
-
-    // Render destination target if a piece is selected, or auto-preview when all movable pieces are on the bench
-    targetsGroup.innerHTML = '';
-    if (isHumanTurn && activeRoll !== undefined) {
-      const sp = selectedPieceId
-        ? pieces.find(p => p.id === selectedPieceId)
-        : (allMovableAreBench ? movableList[0] : (movableList.length === 1 ? movableList[0] : null));
-      if (sp) {
-        const dest = computeDestination(sp.pos, sp.prev, activeRoll);
-        if (dest) {
-          const [tx, ty] = dest.pos === 99 ? NODES[0] : NODES[dest.pos];
-          const tc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          tc.setAttribute('cx', tx);
-          tc.setAttribute('cy', ty);
-          tc.setAttribute('r', '6.6');
-          tc.setAttribute('class', 'node-target');
-          tc.onclick = () => executeMove(sp.id, selectedRollIdx);
-          targetsGroup.appendChild(tc);
-        }
-      }
-    }
-
-    // Throw button state
-    throwBtn.disabled = !isHumanTurn || !canThrowNow();
-    if (winner !== null) {
-      statusMsg.textContent = `${teamLabel(winner)}이(가) 먼저 모든 말을 완주시켰어요!`;
-    } else if (mode === 'ai' && turn === 1) {
-      statusMsg.textContent = `${teamLabel(1)}가 생각 중이에요...`;
-    } else if (canThrowNow()) {
-      statusMsg.textContent = `${teamLabel(turn)} 차례! 윷을 던져 주세요.`;
-    } else if (rolls.length > 0 && allMovableAreBench) {
-      statusMsg.textContent = `${ROLL_NAMES[activeRoll]}! 깜빡이는 말이나 도착 칸을 눌러 출발하세요!`;
-    } else if (rolls.length > 0) {
-      statusMsg.textContent = `${ROLL_NAMES[activeRoll]}! 움직일 말을 눌러 주세요.`;
-    }
-  }
-
-  function canThrowNow() {
-    if (winner !== null) return false;
-    return phase === 'throw' || canThrowMore;
-  }
-
-  function rollSticks() {
-    const s = [
-      Math.random() < 0.5,
-      Math.random() < 0.5,
-      Math.random() < 0.5,
-      Math.random() < 0.5,
-    ];
-    const flatCount = s.filter(Boolean).length;
-    let val;
-    if (flatCount === 0) val = 5;
-    else if (flatCount === 1 && s[3]) val = -1;
-    else val = flatCount;
-    return { s, val };
-  }
-
-  function doThrow() {
-    if (!canThrowNow()) return;
-    playClack(360, 0.07);
-    const { s, val } = rollSticks();
-    lastSticks = s;
-    rolls.push(val);
-    canThrowMore = (val === 4 || val === 5);
-    phase = canThrowMore ? 'throw' : 'move';
-    selectedRollIdx = rolls.length - 1;
-    selectedPieceId = null;
-
-    renderSticks(true);
-
-    if (!canThrowMore && !anyMoveAvailable(turn)) {
-      saveState();
-      render();
-      statusMsg.textContent = `${ROLL_NAMES[val]}! 움직일 수 있는 말이 없어 차례가 넘어가요.`;
-      setTimeout(() => {
-        rolls = [];
-        nextTurn();
-      }, 900);
-      return;
-    }
-
-    saveState();
-    render();
-  }
-
-  function handlePieceSelect(pieceId) {
-    if (aiBusy || winner !== null) return;
-    const roll = rolls[selectedRollIdx];
-    if (roll === undefined) return;
-    executeMove(pieceId, selectedRollIdx);
-  }
-
-  function executeMove(pieceId, rIdx) {
-    const step = rolls[rIdx];
-    const piece = pieces.find(p => p.id === pieceId);
-    if (!piece || step === undefined) return;
-
-    const dest = computeDestination(piece.pos, piece.prev, step);
-    if (!dest) return;
-
-    const movingGroup = piece.pos === -1
-      ? [piece]
-      : pieces.filter(p => p.team === piece.team && p.pos === piece.pos);
-
-    movingGroup.forEach(p => {
-      p.pos = dest.pos;
-      p.prev = dest.prev;
-    });
-
-    let captured = false;
-    if (dest.pos >= 0 && dest.pos <= 28) {
-      const opp = pieces.filter(p => p.team !== piece.team && p.pos === dest.pos);
-      if (opp.length > 0) {
-        opp.forEach(p => { p.pos = -1; p.prev = -1; });
-        captured = true;
-      }
-    }
-
-    playClack(captured ? 520 : 260, 0.08);
-    rolls.splice(rIdx, 1);
-    selectedPieceId = null;
-    selectedRollIdx = 0;
-
-    if (pieces.filter(p => p.team === piece.team && p.pos === 99).length === pieceCount) {
-      winner = piece.team;
-      phase = 'over';
-      canThrowMore = false;
-      rolls = [];
-      saveState();
-      render();
-      launchCelebration();
-      return;
-    }
-
-    if (captured) {
-      canThrowMore = true;
-      phase = 'throw';
-      statusMsg.textContent = `잡았다! ${teamLabel(turn)} 한 번 더 던져요!`;
-      saveState();
-      render();
-      return;
-    }
-
-    if (rolls.length === 0 && !canThrowMore) {
-      nextTurn();
-    } else if (rolls.length > 0 && !canThrowMore && !anyMoveAvailable(turn)) {
-      rolls = [];
-      nextTurn();
-    } else {
-      saveState();
-      render();
-    }
-  }
-
-  function nextTurn() {
-    turn = (turn + 1) % activeTeamCount();
-    phase = 'throw';
-    canThrowMore = false;
-    rolls = [];
-    selectedRollIdx = 0;
-    selectedPieceId = null;
-    saveState();
-    render();
-    if (mode === 'ai' && turn === 1 && winner === null) {
-      runAiTurn();
-    }
-  }
-
-  function runAiTurn() {
-    if (aiBusy || winner !== null || turn !== 1) return;
-    aiBusy = true;
-
-    const stepAi = () => {
-      if (winner !== null || turn !== 1) {
-        aiBusy = false;
-        return;
-      }
-      if (canThrowNow()) {
-        doThrow();
-        setTimeout(stepAi, 650);
-        return;
-      }
-      if (rolls.length > 0) {
-        let best = null;
-        let bestScore = -9999;
-
-        rolls.forEach((r, rIdx) => {
-          const movables = getMovablePieces(1, r);
-          const seenPos = new Set();
-          movables.forEach(p => {
-            if (p.pos >= 0 && seenPos.has(p.pos)) return;
-            if (p.pos >= 0) seenPos.add(p.pos);
-
-            const d = computeDestination(p.pos, p.prev, r);
-            if (!d) return;
-            let score = 0;
-            if (d.pos === 99) score += 120;
-            if (d.pos >= 0 && d.pos <= 28) {
-              const oppCount = pieces.filter(o => o.team === 0 && o.pos === d.pos).length;
-              if (oppCount > 0) score += 100 + oppCount * 20;
-              const ownCount = pieces.filter(o => o.team === 1 && o.pos === d.pos).length;
-              if (ownCount > 0) score += 35;
-              if ([5, 10, 22].includes(d.pos)) score += 30;
-            }
-            if (p.pos === -1) score += 12;
-            score += r * 2;
-            if (score > bestScore) {
-              bestScore = score;
-              best = { pId: p.id, rIdx };
-            }
-          });
-        });
-
-        if (best) {
-          executeMove(best.pId, best.rIdx);
-          setTimeout(stepAi, 600);
+        // Check own stack
+        const allies = state.pieces.filter(p => p.team === state.turn && p.pos === sim.dest && !group.includes(p));
+        if (allies.length > 0) {
+          didStack = true;
+          sfxStep();
+          showStamp(`업기 ×${allies.length + group.length}!`, true);
+          addLog(`${teamLabel(state.turn)}: 말 업기 (×${allies.length + group.length})`);
         } else {
-          aiBusy = false;
+          sfxStep();
+          addLog(`${teamLabel(state.turn)}: ${meta.name} 이동`);
         }
-        return;
       }
-      aiBusy = false;
-    };
+      group.forEach(p => {
+        p.pos = sim.dest;
+        p.history = sim.newHistory.slice();
+      });
+    }
 
-    setTimeout(stepAi, 550);
+    // Check win
+    const goalsNow = state.pieces.filter(p => p.team === state.turn && p.pos === "GOAL").length;
+    if (goalsNow >= state.pieceCount) {
+      state.winner = state.turn;
+      state.pending = [];
+      state.canThrow = false;
+      saveState();
+      render();
+      setTimeout(openWinModal, 550);
+      return;
+    }
+
+    checkTurnProgress();
+    if (!state.canThrow && state.pending.length > 0) {
+      const opts = getAllSelectedMoveOptions();
+      if (opts.length === 1) state.selectedTokenKey = opts[0].key;
+    }
+    saveState();
+    render();
+    maybeRunAi();
   }
 
-  // Event listeners
-  throwBtn.addEventListener('click', () => {
-    if (aiBusy) return;
-    doThrow();
-  });
+  // Smart Korean Yutnori AI
+  function chooseBestAiMove() {
+    let best = null;
+    state.pending.forEach((step, qi) => {
+      const opts = getMovableForStep("B", step);
+      opts.forEach(opt => {
+        let score = 0;
+        const { dest } = opt.sim;
+        if (dest === "GOAL") {
+          score += 500 + opt.group.length * 100;
+        } else {
+          const enemies = state.pieces.filter(p => p.team === "A" && p.pos === dest);
+          const allies = state.pieces.filter(p => p.team === "B" && p.pos === dest && !opt.group.includes(p));
+          if (enemies.length > 0) score += 260 + enemies.length * 90;
+          if (allies.length > 0) score += 120;
+          if (dest === 22) score += 90;
+          if (dest === 5 || dest === 10) score += 70;
+          if (dest === 0) score += 160;
+          if (opt.piece.pos === null) score += 40;
+          score += step * 8;
+        }
+        if (!best || score > best.score) best = { qi, opt, score };
+      });
+    });
+    return best;
+  }
+
+  async function maybeRunAi() {
+    if (state.winner || state.mode !== "ai" || state.turn !== "B" || aiBusy) return;
+    aiBusy = true;
+    try {
+      while (!state.winner && state.turn === "B") {
+        if (state.canThrow) {
+          await new Promise(r => setTimeout(r, 650));
+          await doThrow();
+          continue;
+        }
+        if (state.pending.length > 0) {
+          await new Promise(r => setTimeout(r, 680));
+          const choice = chooseBestAiMove();
+          if (!choice) { checkTurnProgress(); break; }
+          applyMove(choice.qi, choice.opt);
+          continue;
+        }
+        break;
+      }
+    } finally {
+      aiBusy = false;
+    }
+  }
+
+  // Render UI
+  function render() {
+    const cA = charById(state.charA);
+    const cB = charById(state.charB);
+    document.getElementById("modeBadge").textContent = `${state.mode === "ai" ? "AI 대전" : "둘이서 대전"} · ${state.pieceCount}말`;
+    document.getElementById("btnSound").textContent = state.sound ? "🔊" : "🔇";
+
+    document.getElementById("picA").src = cA.img;
+    document.getElementById("picB").src = cB.img;
+    document.getElementById("nameA").textContent = cA.name;
+    document.getElementById("nameB").textContent = state.mode === "ai" ? `${cB.name}(AI)` : cB.name;
+
+    const gA = getTeamGroups("A");
+    const gB = getTeamGroups("B");
+    document.getElementById("scoreA").textContent = `${gA.goals}/${state.pieceCount}`;
+    document.getElementById("scoreB").textContent = `${gB.goals}/${state.pieceCount}`;
+    document.getElementById("dotsA").innerHTML = Array.from({ length: state.pieceCount }, (_, i) => `<span class="goal-dot ${i < gA.goals ? "done-a" : ""}"></span>`).join("");
+    document.getElementById("dotsB").innerHTML = Array.from({ length: state.pieceCount }, (_, i) => `<span class="goal-dot ${i < gB.goals ? "done-b" : ""}"></span>`).join("");
+
+    document.getElementById("cardA").classList.toggle("active", state.turn === "A" && !state.winner);
+    document.getElementById("cardB").classList.toggle("active", state.turn === "B" && !state.winner);
+    document.getElementById("turnA").hidden = !(state.turn === "A" && !state.winner);
+    document.getElementById("turnB").hidden = !(state.turn === "B" && !state.winner);
+
+    // Sticks
+    const stickEls = document.querySelectorAll(".yut-stick");
+    stickEls.forEach((el, i) => {
+      const front = !!state.lastSticks[i];
+      el.classList.toggle("is-front", front);
+      el.classList.toggle("is-back", !front);
+      el.classList.toggle("is-baek", i === 0 && state.lastBaek && front);
+    });
+
+    const isHumanTurn = !state.winner && !(state.mode === "ai" && state.turn === "B");
+    const throwBtn = document.getElementById("btnThrow");
+    throwBtn.disabled = !(isHumanTurn && state.canThrow);
+    throwBtn.textContent = state.canThrow
+      ? (state.pending.length > 0 ? "🎲 한 번 더 던지기!" : "🎲 윷 던지기!")
+      : "말을 눌러 이동하세요";
+
+    // Status message
+    const statusEl = document.getElementById("statusText");
+    if (state.winner) {
+      statusEl.textContent = `🎉 ${teamLabel(state.winner)} 승리!`;
+    } else if (!isHumanTurn) {
+      statusEl.textContent = `${teamLabel("B")}가 생각 중이에요…`;
+    } else if (state.canThrow && state.pending.length === 0) {
+      statusEl.textContent = `${teamLabel(state.turn)} 차례 — 윷을 던져 주세요!`;
+    } else if (state.canThrow && state.pending.length > 0) {
+      statusEl.textContent = `보너스 차례! 더 던지거나 먼저 말을 옮겨도 돼요.`;
+    } else {
+      statusEl.textContent = state.selectedTokenKey
+        ? `반짝이는 도착 칸을 눌러 이동하세요!`
+        : `옮길 말을 눌러 주세요!`;
+    }
+
+    // Pending throw pills
+    const qEl = document.getElementById("queuePills");
+    if (state.pending.length === 0) {
+      qEl.innerHTML = `<span style="font-size:12px;color:var(--ink-soft);align-self:center;">던지면 여기에 모여요</span>`;
+    } else {
+      qEl.innerHTML = state.pending.map((s, idx) => {
+        const m = RESULT_META[String(s)];
+        const sel = idx === state.selectedQueueIdx;
+        return `<button class="q-pill ${sel ? "selected" : ""} ${s < 0 ? "is-baek" : ""}" data-q="${idx}">${m.name}<span class="step">${s > 0 ? "+" + s : s}</span></button>`;
+      }).join("");
+      qEl.querySelectorAll(".q-pill").forEach(btn => {
+        btn.onclick = () => {
+          if (!isHumanTurn) return;
+          state.selectedQueueIdx = Number(btn.dataset.q);
+          const opts = getAllSelectedMoveOptions();
+          state.selectedTokenKey = opts.length === 1 ? opts[0].key : null;
+          render();
+        };
+      });
+    }
+
+    const moveOpts = isHumanTurn ? getAllSelectedMoveOptions() : [];
+    const optMap = new Map(moveOpts.map(o => [o.key, o]));
+    const selectedOpt = state.selectedTokenKey ? optMap.get(state.selectedTokenKey) : null;
+
+    // Waiting tray for current turn
+    const currGroup = state.turn === "A" ? gA : gB;
+    const waitLabel = document.getElementById("waitLabel");
+    waitLabel.textContent = `${teamLabel(state.turn)} 출발 대기 (${currGroup.waiting.length}말)`;
+    const waitRow = document.getElementById("waitingRow");
+    if (currGroup.waiting.length === 0) {
+      waitRow.innerHTML = `<span style="font-size:12px;color:var(--ink-soft);">대기 중인 말이 없어요</span>`;
+    } else {
+      const firstId = currGroup.waiting[0].id;
+      const waitKey = `wait:${firstId}`;
+      const waitOpt = optMap.get(waitKey);
+      const currChar = state.turn === "A" ? cA : cB;
+      waitRow.innerHTML = currGroup.waiting.map((p, idx) => {
+        const isFirst = idx === 0 && !!waitOpt;
+        const isSel = isFirst && state.selectedTokenKey === waitKey;
+        return `<button class="wait-token ${state.turn === "B" ? "team-b" : ""} ${isFirst ? "movable" : ""} ${isSel ? "selected" : ""}" data-wait="${p.id}" ${isFirst ? "" : "disabled"}><img src="${currChar.img}" alt=""></button>`;
+      }).join("");
+      waitRow.querySelectorAll(".wait-token").forEach(btn => {
+        btn.onclick = () => {
+          if (!waitOpt) return;
+          // If tapped twice or direct-move feels faster, first tap selects (shows preview), second tap moves!
+          if (state.selectedTokenKey === waitKey) {
+            applyMove(state.selectedQueueIdx, waitOpt);
+          } else {
+            state.selectedTokenKey = waitKey;
+            render();
+          }
+        };
+      });
+    }
+
+    // Tokens on board
+    const tokensLayer = document.getElementById("tokensLayer");
+    let tokHtml = "";
+    const renderNodeGroups = (team, grpMap) => {
+      const ch = team === "A" ? cA : cB;
+      grpMap.forEach((group, nodeId) => {
+        const [x, y] = NODES[nodeId];
+        const key = `node:${nodeId}`;
+        const opt = team === state.turn ? optMap.get(key) : null;
+        const isSel = !!opt && state.selectedTokenKey === key;
+        tokHtml += `<button class="token ${team === "B" ? "team-b" : ""} ${opt ? "movable" : ""} ${isSel ? "selected" : ""}" data-key="${key}" style="left:${x / 10}%;top:${y / 10}%;">
+          <img src="${ch.img}" alt="">
+          ${group.length > 1 ? `<span class="stack-badge">×${group.length}</span>` : ""}
+        </button>`;
+      });
+    };
+    renderNodeGroups("A", gA.byNode);
+    renderNodeGroups("B", gB.byNode);
+    tokensLayer.innerHTML = tokHtml;
+    tokensLayer.querySelectorAll(".token").forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.key;
+        const opt = optMap.get(key);
+        if (!opt) return;
+        if (state.selectedTokenKey === key) {
+          applyMove(state.selectedQueueIdx, opt);
+        } else {
+          state.selectedTokenKey = key;
+          render();
+        }
+      };
+    });
+
+    // Highlight target destination node
+    const nodesLayer = document.getElementById("nodesLayer");
+    const goalBtn = document.getElementById("btnGoal");
+    goalBtn.classList.remove("show");
+    nodesLayer.innerHTML = "";
+    if (selectedOpt) {
+      const dest = selectedOpt.sim.dest;
+      if (dest === "GOAL") {
+        goalBtn.classList.add("show");
+        goalBtn.onclick = () => applyMove(state.selectedQueueIdx, selectedOpt);
+      } else {
+        const [x, y] = NODES[dest];
+        const enemies = state.pieces.filter(p => p.team !== state.turn && p.pos === dest);
+        const allies = state.pieces.filter(p => p.team === state.turn && p.pos === dest && !selectedOpt.group.includes(p));
+        let cls = "node-hit is-target";
+        let tag = "여기로!";
+        if (enemies.length > 0) { cls += " catch"; tag = "잡기!"; }
+        else if (allies.length > 0) { cls += " stack"; tag = "업기!"; }
+        nodesLayer.innerHTML = `<button class="${cls}" style="left:${x / 10}%;top:${y / 10}%;"><span class="target-tag ${enemies.length > 0 ? "catch" : (allies.length > 0 ? "stack" : "")}">${tag}</span></button>`;
+        nodesLayer.firstElementChild.onclick = () => applyMove(state.selectedQueueIdx, selectedOpt);
+      }
+    }
+
+    // Logs
+    document.getElementById("logList").innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join("");
+  }
 
   // Setup modal
-  const setupModal = document.getElementById('setupModal');
-  const setupTitle = document.getElementById('setupTitle');
-  const closeSetupBtn = document.getElementById('closeSetupBtn');
-  const startGameBtn = document.getElementById('startGameBtn');
-  const nameInputs = [
-    document.getElementById('p0NameInput'),
-    document.getElementById('p1NameInput'),
-    document.getElementById('p2NameInput'),
-    document.getElementById('p3NameInput'),
-  ];
-  const fieldWraps = [
-    document.getElementById('p0FieldWrap'),
-    document.getElementById('p1FieldWrap'),
-    document.getElementById('p2FieldWrap'),
-    document.getElementById('p3FieldWrap'),
-  ];
-  const setupLabels = [0, 1, 2, 3].map(i => document.getElementById(`p${i}SetupLabel`));
-  const charGrids = [0, 1, 2, 3].map(i => document.getElementById(`p${i}CharGrid`));
-  const rulesModal = document.getElementById('rulesModal');
-  let draftSetup = mode === 'ai' ? 'ai' : `pvp-${teamCount}`;
-  let draftCount = pieceCount;
-  let draftChars = [...teamChars];
-
-  function draftTeamCount() {
-    return draftSetup === 'ai' ? 2 : Number(draftSetup.split('-')[1]);
+  function renderSetupPickers() {
+    document.querySelectorAll("#setupModal [data-mode]").forEach(b => {
+      b.classList.toggle("selected", b.dataset.mode === setupDraft.mode);
+    });
+    document.querySelectorAll("#setupModal [data-pieces]").forEach(b => {
+      b.classList.toggle("selected", Number(b.dataset.pieces) === setupDraft.pieces);
+    });
+    const gridA = document.getElementById("pickCharA");
+    const gridB = document.getElementById("pickCharB");
+    gridA.innerHTML = CHARS.map(c => `<button class="char-btn ${setupDraft.charA === c.id ? "selected" : ""}" data-ca="${c.id}"><img src="${c.img}" alt="">${c.name}</button>`).join("");
+    gridB.innerHTML = CHARS.map(c => `<button class="char-btn ${setupDraft.charB === c.id ? "selected-b" : ""}" data-cb="${c.id}"><img src="${c.img}" alt="">${c.name}</button>`).join("");
+    gridA.querySelectorAll(".char-btn").forEach(b => b.onclick = () => {
+      setupDraft.charA = b.dataset.ca;
+      renderSetupPickers();
+    });
+    gridB.querySelectorAll(".char-btn").forEach(b => b.onclick = () => {
+      setupDraft.charB = b.dataset.cb;
+      renderSetupPickers();
+    });
   }
 
-  function renderCharPickers() {
-    const n = draftTeamCount();
-    for (let t = 0; t < 4; t++) {
-      charGrids[t].innerHTML = '';
-      CHARACTERS.forEach(ch => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `char-btn${draftChars[t] === ch.key ? ' selected' : ''}`;
-        const takenByOther = draftChars.some((k, i) => i !== t && i < n && k === ch.key);
-        btn.disabled = takenByOther;
-        btn.title = takenByOther ? '다른 팀이 골랐어요' : ch.name;
-        const img = document.createElement('img');
-        img.src = ch.src;
-        img.alt = ch.name;
-        const label = document.createElement('span');
-        label.textContent = ch.name;
-        btn.appendChild(img);
-        btn.appendChild(label);
-        btn.onclick = () => {
-          const prevName = charByKey(draftChars[t]).name;
-          draftChars[t] = ch.key;
-          const cur = nameInputs[t].value.trim();
-          if (!cur || cur === prevName || CHARACTERS.some(c => c.name === cur) || DEFAULT_TEAM_NAMES.includes(cur)) {
-            nameInputs[t].value = ch.name;
-          }
-          renderCharPickers();
-        };
-        charGrids[t].appendChild(btn);
-      });
-    }
+  function openSetup() {
+    setupDraft = { mode: state.mode, pieces: state.pieceCount, charA: state.charA, charB: state.charB };
+    renderSetupPickers();
+    document.getElementById("setupModal").classList.add("open");
   }
 
-  function syncSetupBtns() {
-    document.querySelectorAll('[data-setup]').forEach(b => b.classList.toggle('active', b.dataset.setup === draftSetup));
-    document.querySelectorAll('[data-count]').forEach(b => b.classList.toggle('active', Number(b.dataset.count) === draftCount));
-    const n = draftTeamCount();
-    const labels = draftSetup === 'ai'
-      ? ['내 캐릭터', '상대 캐릭터 (AI)', '팀3 캐릭터', '팀4 캐릭터']
-      : ['팀1 캐릭터', '팀2 캐릭터', '팀3 캐릭터', '팀4 캐릭터'];
-    for (let i = 0; i < 4; i++) {
-      setupLabels[i].textContent = labels[i];
-      fieldWraps[i].style.display = i < n ? '' : 'none';
-    }
-    renderCharPickers();
+  function openWinModal() {
+    const ch = charById(state.winner === "A" ? state.charA : state.charB);
+    document.getElementById("winImg").src = ch.img;
+    document.getElementById("winTitle").textContent = `${teamLabel(state.winner)} 승리!`;
+    document.getElementById("winSub").textContent = state.winner === "A" ? "시원하게 한 판 이겼어요!" : "아쉽네요! 다음 판에 꼭 설욕해요!";
+    document.getElementById("statThrows").textContent = state.stats.throws;
+    document.getElementById("statCatch").textContent = state.stats.catches;
+    document.getElementById("statYutMo").textContent = state.stats.yutMo;
+    document.getElementById("winModal").classList.add("open");
   }
 
-  function openSetupModal(isEntry = false) {
-    draftSetup = mode === 'ai' ? 'ai' : `pvp-${teamCount}`;
-    draftCount = pieceCount;
-    draftChars = [...teamChars];
-    for (let i = 0; i < 4; i++) nameInputs[i].value = customNames[i] || teamChar(i).name;
-    setupTitle.textContent = isEntry ? '캐릭터 고르고 들어가기' : '새 윷놀이 판';
-    startGameBtn.textContent = isEntry ? '들어가기' : '이대로 시작하기';
-    closeSetupBtn.style.display = isEntry ? 'none' : 'inline-flex';
-    syncSetupBtns();
-    setupModal.classList.add('open');
-  }
-
-  document.getElementById('newGameBtn').onclick = () => openSetupModal(false);
-
-  closeSetupBtn.onclick = () => setupModal.classList.remove('open');
-  document.getElementById('rulesBtn').onclick = () => rulesModal.classList.add('open');
-  document.getElementById('closeRulesBtn').onclick = () => rulesModal.classList.remove('open');
-
-  document.querySelectorAll('[data-setup]').forEach(b => {
-    b.onclick = () => { draftSetup = b.dataset.setup; syncSetupBtns(); };
-  });
-  document.querySelectorAll('[data-count]').forEach(b => {
-    b.onclick = () => { draftCount = Number(b.dataset.count); syncSetupBtns(); };
-  });
-
-  startGameBtn.onclick = () => {
-    if (draftSetup === 'ai') {
-      mode = 'ai';
-      teamCount = 2;
-    } else {
-      mode = 'pvp';
-      teamCount = Number(draftSetup.split('-')[1]);
-    }
-    pieceCount = draftCount;
-    teamChars = [...draftChars];
-    for (let i = 0; i < 4; i++) customNames[i] = nameInputs[i].value.trim() || teamChar(i).name;
-    turn = 0;
-    phase = 'throw';
-    canThrowMore = false;
-    rolls = [];
-    selectedRollIdx = 0;
-    selectedPieceId = null;
-    winner = null;
-    clearConfetti();
-    aiBusy = false;
-    lastSticks = [true, true, true, true];
-    pieces = makeInitialPieces(pieceCount, activeTeamCount());
+  // Bind events
+  document.getElementById("btnThrow").onclick = doThrow;
+  document.getElementById("btnSound").onclick = () => { state.sound = !state.sound; saveState(); render(); };
+  document.getElementById("btnRules").onclick = () => document.getElementById("rulesModal").classList.add("open");
+  document.getElementById("btnCloseRules").onclick = () => document.getElementById("rulesModal").classList.remove("open");
+  document.getElementById("btnSetup").onclick = openSetup;
+  document.getElementById("btnCloseSetup").onclick = () => document.getElementById("setupModal").classList.remove("open");
+  document.querySelectorAll("#setupModal [data-mode]").forEach(b => b.onclick = () => { setupDraft.mode = b.dataset.mode; renderSetupPickers(); });
+  document.querySelectorAll("#setupModal [data-pieces]").forEach(b => b.onclick = () => { setupDraft.pieces = Number(b.dataset.pieces); renderSetupPickers(); });
+  document.getElementById("btnStartNew").onclick = () => {
+    state = freshState(setupDraft);
     saveState();
-    renderSticks(false);
+    document.getElementById("setupModal").classList.remove("open");
     render();
-    setupModal.classList.remove('open');
+  };
+  document.getElementById("btnPlayAgain").onclick = () => {
+    document.getElementById("winModal").classList.remove("open");
+    state = freshState({ mode: state.mode, pieces: state.pieceCount, charA: state.charA, charB: state.charB });
+    saveState();
+    render();
+  };
+  document.getElementById("btnOpenSetupFromWin").onclick = () => {
+    document.getElementById("winModal").classList.remove("open");
+    openSetup();
   };
 
-  // Allow Enter key in name inputs to submit
-  nameInputs.forEach(inp => {
-    inp.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') startGameBtn.click();
-    });
-  });
-
-  // Initial render
-  renderSticks(false);
+  // Init
+  drawBoardSvg();
+  state = loadState();
   render();
-  if (!customNames[0]) {
-    openSetupModal(true);
-  } else if (mode === 'ai' && turn === 1 && winner === null) {
-    runAiTurn();
-  }
+  if (state.mode === "ai" && state.turn === "B" && !state.winner) maybeRunAi();
 })();
 </script>
 </body>
